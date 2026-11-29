@@ -64,6 +64,20 @@ async function status(secret) {
   return response.json();
 }
 
+// Liveness is registered before the initial keyword/vector recovery finishes.
+// A write racing that rebuild can have its in-flight vector revision replaced.
+// Wait for startup recovery, then exercise an ordinary save and its embedding.
+async function waitForIndexReady(secret) {
+  const deadline = Date.now() + 60_000;
+  while (Date.now() < deadline) {
+    const current = await status(secret);
+    if (current.index?.keywordRebuildRunning === false &&
+        current.index?.bm25Incomplete === false && current.indexPersistence) return;
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+  throw new Error("startup indexing did not finish within 60 seconds");
+}
+
 // The compose-launched worker only gets an allowlisted environment, so this proves the
 // offline model loader reaches it and the vector checkpoint loads (no fetch or state race).
 async function waitForVectors(secret, minimum) {
@@ -110,6 +124,7 @@ try {
   assert.ok(composeFile.includes("/data/state_store.db"), "state must stay on the persistent volume");
   const secret = (await readFile("/data/.hmac", "utf8")).trim();
   if (secret.length < 32) throw new Error("generated HMAC secret is unexpectedly short");
+  await waitForIndexReady(secret);
 
   const unauthorized = await fetch(`${baseUrl}/agentmemory/search`, {
     method: "POST",
@@ -137,6 +152,7 @@ try {
   await stopServer();
   server = startServer();
   await waitForHealth();
+  await waitForIndexReady(secret);
   assert.equal((await readFile("/data/.hmac", "utf8")).trim(), secret, "restart must preserve authentication secret");
   const persisted = await call("/agentmemory/search", secret, {
     query: marker,
