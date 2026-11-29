@@ -74,6 +74,16 @@ async function waitForVectors(secret, minimum) {
     if ((last.index?.vectorDocuments ?? 0) >= minimum && !last.indexPersistence?.vector?.lastError) return last;
     await new Promise((resolve) => setTimeout(resolve, 1_000));
   }
+  console.error("Vector smoke diagnostics:", JSON.stringify({
+    index: last?.index,
+    persistence: last?.indexPersistence,
+    embeddingProvider: last?.embeddingProvider,
+  }));
+  // Compose detaches the worker, so its errors otherwise disappear with the
+  // failed disposable container. This test uses generated credentials only;
+  // redact the bearer before emitting a bounded diagnostic tail.
+  const daemonLog = await readFile("/data/compose/compose-daemon.log", "utf8").catch(() => "");
+  console.error(daemonLog.slice(-16000).replaceAll(secret, "[redacted]"));
   throw new Error(`worker did not embed offline: vectorDocuments=${last?.index?.vectorDocuments} lastError=${last?.indexPersistence?.vector?.lastError}`);
 }
 
