@@ -4,7 +4,7 @@ This image intentionally follows the upstream `rohitg00/agentmemory` deployment 
 
 ## Upstream components
 
-- AgentMemory: `0.9.33`
+- AgentMemory: `0.9.34`
 - iii engine: `0.25.1`
 - iii SDK: `0.25.1`
 - Runtime base: Wolfi with Node.js 26
@@ -42,6 +42,24 @@ The first build of a new upstream version is published as `UPSTREAM_VERSION-wolf
 ## Runtime data
 
 Persist `/data` for AgentMemory state and the generated HMAC secret. Port `3111` exposes the AgentMemory HTTP service and health endpoint. The image starts with graph extraction, consolidation, auto-compression, and context injection disabled; enable graph extraction and consolidation only after the Headroom path is validated.
+
+## Upgrade to 0.9.34
+
+AgentMemory 0.9.34 keeps iii engine/SDK 0.25.1 and the bundled state 0.22.22
+and HTTP 0.22.8 workers. It adds Streamable HTTP MCP at
+`POST /agentmemory/mcp`, bounded reflection and compression timeout controls,
+and bridge agent attribution/isolation fixes.
+
+Back up `/data` before deployment. New graph retrieval indexes use 64 state
+scopes and cannot be read by 0.9.33. Existing indexes retain their layout until
+an explicit `agentmemory graph-index migrate --allow-legacy-scan`; this image
+does not trigger that migration. Rollback after creating or migrating indexes
+requires restoring the backup. A bridge with its own `AGENT_ID` now sends that
+identity to the server; check project/agent visibility after upgrading.
+
+The four downstream compatibility patches were revalidated against the
+published 0.9.34 bundle. Runtime validation still covers authentication, local
+offline embeddings, save/search, and persistence across restart.
 
 ## Upgrade to 0.9.33
 
