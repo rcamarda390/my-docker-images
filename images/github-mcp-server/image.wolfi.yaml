@@ -1,8 +1,8 @@
 name: github-mcp-server
-upstream_version: 2.2.0
+upstream_version: 2.3.0
 revision: 1
 build_args:
-  GITHUB_MCP_COMMIT: 67d4dc489700ec955ad255d098396dd86c729523
+  GITHUB_MCP_COMMIT: c6b62954c062b3ad779f4e208716e09cb4a723e0
 publish:
   ghcr: true
   dockerhub: true
