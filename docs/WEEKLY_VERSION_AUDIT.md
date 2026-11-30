@@ -20,7 +20,6 @@
 | slim-archify | Archify stable release, commit pin and runtime Node compatibility |
 | slim-docker-codeburn | CodeBurn upstream, Marketplace VSIX version and remediated payload |
 | sooperset-mcp-atlassian | Sooperset MCP Atlassian release, not official Atlassian Rovo MCP |
-| zeus-dev-image | Component-level inventory from Dockerfile, not a single composite version |
 
 Include any newly added image named above even if its path changes. Report missing images as unverified rather than silently dropping them.
 
