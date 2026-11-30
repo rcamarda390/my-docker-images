@@ -10,7 +10,7 @@
 # Archify CLI source -- fetch the exact commit without carrying Git metadata
 # into the final image.
 # ============================================================
-ARG ARCHIFY_COMMIT=208acba8d412335185b2056fedf54b3405df43fb
+ARG ARCHIFY_COMMIT=a0199aab7bc1e87821c286f9b297afb8f98894ec
 ARG XDG_USER_DIRS_COMMIT=cd05b6d29da1abdb3cd253ef496ae7fd1593e4bb
 FROM alpine:3.23.4@sha256:5b10f432ef3da1b8d4c7eb6c487f2f5a8f096bc91145e68878dd4a5019afde11 AS archify-source
 ARG ARCHIFY_COMMIT
@@ -340,7 +340,7 @@ COPY patch-cline-simple-git.mjs /tmp/patch-cline-simple-git.mjs
 COPY patch-node-forge.cjs /usr/local/bin/patch-node-forge.cjs
 RUN set -eux; \
     mkdir -p /opt/agentmemory /opt/agentmemory-mcp; \
-    printf '%s\n' '{"name":"zeus-agentmemory","version":"1.0.0","private":true,"overrides":{"iii-sdk":"0.22.1","@opentelemetry/api-logs":"0.200.0","@opentelemetry/core":"2.9.0","@opentelemetry/context-async-hooks":"2.9.0","@opentelemetry/instrumentation":"0.200.0","@opentelemetry/otlp-transformer":"0.200.0","@opentelemetry/propagator-b3":"2.9.0","@opentelemetry/propagator-jaeger":"2.9.0","@opentelemetry/resources":"2.9.0","@opentelemetry/sdk-logs":"0.200.0","@opentelemetry/sdk-metrics":"2.9.0","@opentelemetry/sdk-trace-base":"2.9.0","@opentelemetry/sdk-trace-node":"2.9.0","axios":"1.20.0","simple-git":"4.0.1","@simple-git/argv-parser":"2.0.1","@modelcontextprotocol/sdk":"1.32.1","@hono/node-server":"2.1.3","@ai-sdk/provider-utils@3":"3.0.41","@ai-sdk/provider-utils@4":"4.0.57","@ai-sdk/provider-utils@5":"5.0.53"}}' > /opt/agentmemory/package.json; \
+    printf '%s\n' '{"name":"zeus-agentmemory","version":"1.0.0","private":true,"overrides":{"@agentmemory/agentmemory":"0.9.30","iii-sdk":"0.22.1","@iii-dev/helpers":"0.22.1","@opentelemetry/api-logs":"0.200.0","@opentelemetry/core":"2.9.0","@opentelemetry/context-async-hooks":"2.9.0","@opentelemetry/instrumentation":"0.200.0","@opentelemetry/otlp-transformer":"0.200.0","@opentelemetry/propagator-b3":"2.9.0","@opentelemetry/propagator-jaeger":"2.9.0","@opentelemetry/resources":"2.9.0","@opentelemetry/sdk-logs":"0.200.0","@opentelemetry/sdk-metrics":"2.9.0","@opentelemetry/sdk-trace-base":"2.9.0","@opentelemetry/sdk-trace-node":"2.9.0","axios":"1.20.0","simple-git":"4.0.1","@simple-git/argv-parser":"2.0.1","@modelcontextprotocol/sdk":"1.32.1","@hono/node-server":"2.1.3","@ai-sdk/provider-utils@3":"3.0.41","@ai-sdk/provider-utils@4":"4.0.57","@ai-sdk/provider-utils@5":"5.0.53"}}' > /opt/agentmemory/package.json; \
     cp /opt/agentmemory/package.json /opt/agentmemory-mcp/package.json; \
     npm install --prefix /opt/agentmemory @agentmemory/agentmemory@0.9.30; \
     npm install --prefix /opt/agentmemory-mcp --omit=dev @agentmemory/mcp@0.9.30; \
@@ -391,7 +391,7 @@ RUN ln -sf /opt/archify/bin/archify.mjs /usr/local/bin/archify \
     && archify --help >/dev/null \
     && archify_version="$(node -p "require('/opt/archify/package.json').version")" \
     && echo "Archify version: ${archify_version}" \
-    && test "${archify_version}" = "3.2.0"
+    && test "${archify_version}" = "3.3.2"
 
 # Remove inherited vi/Vim packages after the last installation. Keep unrelated
 # dependencies installed; the normal verification below checks remaining tools.

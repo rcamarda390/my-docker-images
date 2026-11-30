@@ -13,16 +13,23 @@ const targets = Object.keys(packages).filter(p => p.endsWith('node_modules/node-
 assert(targets.length, 'node-forge dependency disappeared; review/remove backport');
 for (const target of targets) {
   const dir = path.join(root, target);
-  assert.equal(JSON.parse(fs.readFileSync(path.join(dir, 'package.json'))).version, '1.4.0');
+  const version = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'))).version;
   const file = path.join(dir, 'lib/rsa.js');
   const before = 'obj.value.length !== 2) {';
   const after = "obj.value.length !== 2 ||\n            obj.value[0].value.length !== (('parameters' in capture) ? 2 : 1)) {";
   const source = fs.readFileSync(file, 'utf8');
-  if (process.argv.includes('--check')) {
-    assert(source.includes(after), 'node-forge backport missing');
+  if (version === '1.4.0') {
+    if (process.argv.includes('--check')) {
+      assert(source.includes(after), 'node-forge backport missing');
+    } else {
+      assert.equal(source.split(before).length - 1, 1, 'upstream RSA source changed');
+      fs.writeFileSync(file, source.replace(before, after));
+    }
+  } else if (version === '1.4.4') {
+    assert(source.includes('require a canonical DER DigestInfo (RFC 8017 8.2.2)'),
+      'node-forge 1.4.4 canonical DigestInfo fix missing');
   } else {
-    assert.equal(source.split(before).length - 1, 1, 'upstream RSA source changed');
-    fs.writeFileSync(file, source.replace(before, after));
+    assert.fail(`Revalidate node-forge CVE-2026-85393 handling for ${version}`);
   }
 
   const forge = require(dir);

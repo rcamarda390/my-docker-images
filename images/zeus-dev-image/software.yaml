@@ -104,10 +104,10 @@ npm_packages:
 
 source_backports:
   - name: node-forge
-    version: "1.4.0"
+    version: "1.4.4"
     advisory: CVE-2026-85393
-    source: https://github.com/digitalbazaar/forge/pull/1152
-    note: Nested DigestAlgorithm validation; malformed/valid signature regressions; upstream package version preserved. Remove carry when an upstream fixed release is installed.
+    source: https://github.com/digitalbazaar/forge/releases/tag/v1.4.4
+    note: Upstream canonical DER DigestInfo validation; malformed/valid signature regressions retained; former 1.4.0 carry retired.
 
 npm_overrides:
   cline:
