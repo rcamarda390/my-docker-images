@@ -53,8 +53,21 @@ def verify(source, auth_source):
             self.bindings.append(kwargs)
 
     users = Users()
-    namespace = {"get_nested_value": nested, "asyncio": asyncio,
-                 "_user_table": lambda repo: users, "UserRepository": lambda client: SimpleNamespace(table=users)}
+
+    async def link_by_email(prisma_client, row, sso_user_id):
+        if row is not None:
+            users.bindings.append({"data": {"sso_user_id": sso_user_id}})
+        return row
+
+    namespace = {
+        "get_nested_value": nested,
+        "asyncio": asyncio,
+        "_user_table": lambda repo: users,
+        "UserRepository": lambda client, **kwargs: SimpleNamespace(table=users),
+        "_email_fallback_links_any_user": lambda: False,
+        "email_equals": lambda value: value,
+        "_link_by_email": link_by_email,
+    }
     module = ast.Module(body=[email, info, fuzzy], type_ignores=[])
     exec(compile(module, "<installed JWT email methods>", "exec",
                  flags=__future__.annotations.compiler_flag), namespace)
