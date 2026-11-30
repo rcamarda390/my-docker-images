@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1.7
 
-ARG DOCKER_SOCKET_PROXY_VERSION=0.5.0
+ARG DOCKER_SOCKET_PROXY_VERSION=0.6.0
 ARG HAPROXY_VERSION=3.5-dev6
 ARG HAPROXY_DIGEST=sha256:447fc45c1e65f9b67d7333c97aa72de64bc892831281e0a4cc2770b46e8016d7
 
@@ -18,9 +18,15 @@ USER root
 RUN set -eux; \
     apk add --no-cache --upgrade \
         "libssl3>=3.5.8-r0" \
-        "libcrypto3>=3.5.8-r0"; \
+        "libcrypto3>=3.5.8-r0" \
+        "musl-utils>=1.2.6-r3" \
+        "pcre2>=10.49-r0" \
+        "zlib>=1.3.2-r1"; \
     apk info -e "libssl3>=3.5.8-r0"; \
     apk info -e "libcrypto3>=3.5.8-r0"; \
+    apk info -e "musl-utils>=1.2.6-r3"; \
+    apk info -e "pcre2>=10.49-r0"; \
+    apk info -e "zlib>=1.3.2-r1"; \
     haproxy -vv | grep -F "HAProxy version ${HAPROXY_VERSION}"
 
 COPY docker-entrypoint.sh /usr/local/bin/docker-socket-proxy-entrypoint.sh
