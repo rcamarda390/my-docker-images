@@ -10,7 +10,7 @@
 # Archify CLI source -- fetch the exact commit without carrying Git metadata
 # into the final image.
 # ============================================================
-ARG ARCHIFY_COMMIT=208acba8d412335185b2056fedf54b3405df43fb
+ARG ARCHIFY_COMMIT=a0199aab7bc1e87821c286f9b297afb8f98894ec
 ARG XDG_USER_DIRS_COMMIT=cd05b6d29da1abdb3cd253ef496ae7fd1593e4bb
 FROM alpine:3.23.4@sha256:5b10f432ef3da1b8d4c7eb6c487f2f5a8f096bc91145e68878dd4a5019afde11 AS archify-source
 ARG ARCHIFY_COMMIT
