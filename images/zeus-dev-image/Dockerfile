@@ -391,7 +391,7 @@ RUN ln -sf /opt/archify/bin/archify.mjs /usr/local/bin/archify \
     && archify --help >/dev/null \
     && archify_version="$(node -p "require('/opt/archify/package.json').version")" \
     && echo "Archify version: ${archify_version}" \
-    && test "${archify_version}" = "3.2.0"
+    && test "${archify_version}" = "3.3.2"
 
 # Remove inherited vi/Vim packages after the last installation. Keep unrelated
 # dependencies installed; the normal verification below checks remaining tools.
