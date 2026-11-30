@@ -1,5 +1,5 @@
 name: docker-socket-proxy
-upstream_version: 0.5.0
+upstream_version: 0.6.0
 revision: 1
 build_args:
   HAPROXY_VERSION: "3.5-dev6"
