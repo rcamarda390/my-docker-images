@@ -32,7 +32,7 @@ ARG GITHUB_MCP_VERSION
 ARG GITHUB_MCP_COMMIT
 ARG GO_VERSION=1.27.4
 # Assert the upstream version, which includes the CVE-2026-78669 fix.
-ARG GO_NET_VERSION=v0.61.0
+ARG GO_NET_VERSION=v0.62.0
 WORKDIR /build
 # The digest selects the image, so confirm it carries the toolchain named here.
 RUN go version | grep -qwF "go${GO_VERSION}"
@@ -41,7 +41,9 @@ ENV CGO_ENABLED=0 \
     GOTOOLCHAIN=local
 COPY --from=source /src/ ./
 COPY --from=ui-build /app/pkg/github/ui_dist/ ./pkg/github/ui_dist/
-RUN test "$(go list -m -f '{{.Version}}' golang.org/x/net)" = "${GO_NET_VERSION}"
+# Carry the first fixed x/net release for CVE-2026-78661 until upstream pins it.
+RUN go get "golang.org/x/net@${GO_NET_VERSION}" \
+    && test "$(go list -m -f '{{.Version}}' golang.org/x/net)" = "${GO_NET_VERSION}"
 RUN go build \
       -ldflags="-s -w -X main.version=v${GITHUB_MCP_VERSION} -X main.commit=${GITHUB_MCP_COMMIT}" \
       -trimpath \
