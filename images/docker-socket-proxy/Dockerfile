@@ -18,9 +18,15 @@ USER root
 RUN set -eux; \
     apk add --no-cache --upgrade \
         "libssl3>=3.5.8-r0" \
-        "libcrypto3>=3.5.8-r0"; \
+        "libcrypto3>=3.5.8-r0" \
+        "musl-utils>=1.2.6-r3" \
+        "pcre2>=10.49-r0" \
+        "zlib>=1.3.2-r1"; \
     apk info -e "libssl3>=3.5.8-r0"; \
     apk info -e "libcrypto3>=3.5.8-r0"; \
+    apk info -e "musl-utils>=1.2.6-r3"; \
+    apk info -e "pcre2>=10.49-r0"; \
+    apk info -e "zlib>=1.3.2-r1"; \
     haproxy -vv | grep -F "HAProxy version ${HAPROXY_VERSION}"
 
 COPY docker-entrypoint.sh /usr/local/bin/docker-socket-proxy-entrypoint.sh
