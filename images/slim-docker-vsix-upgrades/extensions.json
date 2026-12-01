@@ -4,24 +4,24 @@
     {
       "id": "amazonwebservices.aws-toolkit-vscode",
       "installed_version": "4.10.0",
-      "version": "4.17.0",
+      "version": "4.20.0",
       "target_platform": "universal",
-      "source_url": "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/amazonwebservices/vsextensions/aws-toolkit-vscode/4.17.0/vspackage",
-      "sha256": "fbfe4262a7e41c01cfc1625806fc8592fee5bc5f542dee97a5981e45c1372b0b",
+      "source_url": "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/amazonwebservices/vsextensions/aws-toolkit-vscode/4.20.0/vspackage",
+      "sha256": "3d0ae6cdda5e90487cc95cb7318839da9cf9d650e25ca7d76b38373f6b1b93ad",
       "vscode_engine": "^1.83.0",
       "stable": true,
-      "verified_at": "2026-10-14T15:07:11.792643+00:00"
+      "verified_at": "2026-12-01T13:06:00+00:00"
     },
     {
       "id": "anthropic.claude-code",
       "installed_version": "2.1.295",
-      "version": "2.1.301",
+      "version": "2.1.333",
       "target_platform": "linux-x64",
-      "source_url": "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/anthropic/vsextensions/claude-code/2.1.301/vspackage?targetPlatform=linux-x64",
-      "sha256": "0b171124cd24afd196a870ea9258309dfbfb97e6b8d8d525d7dbb3225fecc500",
+      "source_url": "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/anthropic/vsextensions/claude-code/2.1.333/vspackage?targetPlatform=linux-x64",
+      "sha256": "8036cd81f8576b2abfb9cd1b4e936a387b1a2cfc581f922f9a802fb4f57cf939",
       "vscode_engine": "^1.94.0",
       "stable": true,
-      "verified_at": "2026-10-18T13:38:16.082058+00:00"
+      "verified_at": "2026-12-01T13:06:00+00:00"
     },
     {
       "id": "francescoanzalone.vsc-todo",
@@ -59,13 +59,13 @@
     {
       "id": "growthjack.claude-code-usage",
       "installed_version": "2.3.0",
-      "version": "2.5.0",
+      "version": "2.5.2",
       "target_platform": "universal",
-      "source_url": "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/growthjack/vsextensions/claude-code-usage/2.5.0/vspackage",
-      "sha256": "bf5384fe4d7d2b78ed1696db857758b4ce5078e69deb72c26c8d17918270097c",
+      "source_url": "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/growthjack/vsextensions/claude-code-usage/2.5.2/vspackage",
+      "sha256": "466176310c34ee6a47053428b426ef8fffa69e33b3a4a294134a5525e6bf3e5a",
       "vscode_engine": "^1.74.0",
       "stable": true,
-      "verified_at": "2026-10-18T13:38:06.567460+00:00"
+      "verified_at": "2026-12-01T13:06:00+00:00"
     },
     {
       "id": "mechatroner.rainbow-csv",
@@ -81,13 +81,13 @@
     {
       "id": "ms-python.autopep8",
       "installed_version": "2025.3.11811013",
-      "version": "2026.4.0",
+      "version": "2026.6.0",
       "target_platform": "universal",
-      "source_url": "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/ms-python/vsextensions/autopep8/2026.4.0/vspackage",
-      "sha256": "a6bda5216055d54c9ad3d94c6bc057cd54418cfe4d47399b92e2ea1701b0abf5",
+      "source_url": "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/ms-python/vsextensions/autopep8/2026.6.0/vspackage",
+      "sha256": "de7fd245599a438d45df6f750850038faa0d7fecd59e837d9639b0cb60d17db5",
       "vscode_engine": "^1.74.0",
       "stable": true,
-      "verified_at": "2026-10-14T15:07:13.104241+00:00"
+      "verified_at": "2026-12-01T13:06:00+00:00"
     },
     {
       "id": "ms-python.debugpy",
