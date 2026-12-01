@@ -4805,6 +4805,237 @@
           "applicability": "Not Covered"
         }
       ]
+    },
+    {
+      "id": "agentmemory-mcp-xray-20261201",
+      "image": "agentmemory-mcp",
+      "tag": null,
+      "digest": null,
+      "layer_digest": "sha256:cd524467584991ba774dfb53d4de047ac724007a4c4973268fbe77b08811bb31",
+      "finding_count": 11,
+      "source": "User-supplied JFrog Xray CSV for AgentMemory 0.9.34.",
+      "observations": [
+        {
+          "cve": null,
+          "xray_id": "XRAY-1161920",
+          "summary": "Host detector resolves ioreg and kenv through an untrusted search path",
+          "component": "@opentelemetry/resources",
+          "severity": "High",
+          "cvss": 7,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "cwe": [
+            "CWE-426"
+          ],
+          "installed_version": "2.9.0",
+          "infected_range": "1.10.0 ≤ Version < 2.12.1,3.0.0 ≤ Version < 3.1.1",
+          "fix_version": "2.12.1,3.1.1",
+          "source_component_id": "npm://@opentelemetry/resources:2.9.0",
+          "source_id": "npm://@opentelemetry/resources",
+          "component_physical_path": "sha256__cd524467584991ba774dfb53d4de047ac724007a4c4973268fbe77b08811bb31.tar.gz/opt/agentmemory/node_modules/@opentelemetry/resources/package.json",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": null,
+          "xray_id": "XRAY-1179341",
+          "summary": "TrieRouter prototype pollution via registered method lookup",
+          "component": "hono",
+          "severity": "Medium",
+          "cvss": 5.9,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+          "cwe": [
+            "CWE-1321"
+          ],
+          "installed_version": "4.13.16",
+          "infected_range": "3.11.7 ≤ Version < 4.1.2,4.8.0 ≤ Version < 4.13.23,5.0.0-rc.0 ≤ Version ≤ 5.0.0-rc.1",
+          "fix_version": "4.1.2,4.13.23",
+          "source_component_id": "npm://hono:4.13.16",
+          "source_id": "npm://hono",
+          "component_physical_path": "sha256__cd524467584991ba774dfb53d4de047ac724007a4c4973268fbe77b08811bb31.tar.gz/opt/agentmemory/node_modules/hono/package.json",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": null,
+          "xray_id": "XRAY-1179340",
+          "summary": "getPath drops first segment for relative request URLs on Bun",
+          "component": "hono",
+          "severity": "Medium",
+          "cvss": 5.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+          "cwe": [
+            "CWE-436"
+          ],
+          "installed_version": "4.13.16",
+          "infected_range": "< 4.13.23,5.0.0-rc.0 ≤ Version ≤ 5.0.0-rc.1",
+          "fix_version": "4.13.23",
+          "source_component_id": "npm://hono:4.13.16",
+          "source_id": "npm://hono",
+          "component_physical_path": "sha256__cd524467584991ba774dfb53d4de047ac724007a4c4973268fbe77b08811bb31.tar.gz/opt/agentmemory/node_modules/hono/package.json",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": null,
+          "xray_id": "XRAY-1179339",
+          "summary": "TrieRouter constrained parameter alternation can bypass except middleware",
+          "component": "hono",
+          "severity": "Medium",
+          "cvss": 5.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+          "cwe": [
+            "CWE-863"
+          ],
+          "installed_version": "4.13.16",
+          "infected_range": "4.5.0 ≤ Version < 4.13.23,5.0.0-rc.0 ≤ Version ≤ 5.0.0-rc.1",
+          "fix_version": "4.13.23",
+          "source_component_id": "npm://hono:4.13.16",
+          "source_id": "npm://hono",
+          "component_physical_path": "sha256__cd524467584991ba774dfb53d4de047ac724007a4c4973268fbe77b08811bb31.tar.gz/opt/agentmemory/node_modules/hono/package.json",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": null,
+          "xray_id": "XRAY-1171910",
+          "summary": "Unhandled reset on non-WebSocket upgrade",
+          "component": "@hono/node-server",
+          "severity": "Medium",
+          "cvss": 5.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+          "cwe": [
+            "CWE-248"
+          ],
+          "installed_version": "2.1.6",
+          "infected_range": "2.0.0 ≤ Version < 2.1.11",
+          "fix_version": "2.1.11",
+          "source_component_id": "npm://@hono/node-server:2.1.6",
+          "source_id": "npm://@hono/node-server",
+          "component_physical_path": "sha256__cd524467584991ba774dfb53d4de047ac724007a4c4973268fbe77b08811bb31.tar.gz/opt/agentmemory/node_modules/@hono/node-server/package.json",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": null,
+          "xray_id": "XRAY-1171855",
+          "summary": "Non-WebSocket upgrade sockets left open",
+          "component": "@hono/node-server",
+          "severity": "Medium",
+          "cvss": 5.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+          "cwe": [
+            "CWE-775"
+          ],
+          "installed_version": "2.1.6",
+          "infected_range": "2.0.0 ≤ Version < 2.1.10",
+          "fix_version": "2.1.10",
+          "source_component_id": "npm://@hono/node-server:2.1.6",
+          "source_id": "npm://@hono/node-server",
+          "component_physical_path": "sha256__cd524467584991ba774dfb53d4de047ac724007a4c4973268fbe77b08811bb31.tar.gz/opt/agentmemory/node_modules/@hono/node-server/package.json",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": null,
+          "xray_id": "XRAY-1161923",
+          "summary": "bodyLimit retains request chunks in memory",
+          "component": "hono",
+          "severity": "Medium",
+          "cvss": 5.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+          "cwe": [
+            "CWE-400"
+          ],
+          "installed_version": "4.13.16",
+          "infected_range": "4.12.16 ≤ Version < 4.13.18",
+          "fix_version": "4.13.18",
+          "source_component_id": "npm://hono:4.13.16",
+          "source_id": "npm://hono",
+          "component_physical_path": "sha256__cd524467584991ba774dfb53d4de047ac724007a4c4973268fbe77b08811bb31.tar.gz/opt/agentmemory/node_modules/hono/package.json",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": null,
+          "xray_id": "XRAY-1161922",
+          "summary": "Content-Type parameter formatting can bypass validation",
+          "component": "hono",
+          "severity": "Medium",
+          "cvss": 5.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+          "cwe": [
+            "CWE-20"
+          ],
+          "installed_version": "4.13.16",
+          "infected_range": "4.5.1 ≤ Version < 4.13.18",
+          "fix_version": "4.13.18",
+          "source_component_id": "npm://hono:4.13.16",
+          "source_id": "npm://hono",
+          "component_physical_path": "sha256__cd524467584991ba774dfb53d4de047ac724007a4c4973268fbe77b08811bb31.tar.gz/opt/agentmemory/node_modules/hono/package.json",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": null,
+          "xray_id": "XRAY-1161917",
+          "summary": "Static path double decoding in Node adapter",
+          "component": "@hono/node-server",
+          "severity": "Medium",
+          "cvss": 5.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+          "cwe": [
+            "CWE-174"
+          ],
+          "installed_version": "2.1.6",
+          "infected_range": "2.1.3 ≤ Version < 2.1.7",
+          "fix_version": "2.1.7",
+          "source_component_id": "npm://@hono/node-server:2.1.6",
+          "source_id": "npm://@hono/node-server",
+          "component_physical_path": "sha256__cd524467584991ba774dfb53d4de047ac724007a4c4973268fbe77b08811bb31.tar.gz/opt/agentmemory/node_modules/@hono/node-server/package.json",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": null,
+          "xray_id": "XRAY-1161916",
+          "summary": "Incorrect forwarded path with custom getPath and mount",
+          "component": "hono",
+          "severity": "Medium",
+          "cvss": 5.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+          "cwe": [
+            "CWE-288"
+          ],
+          "installed_version": "4.13.16",
+          "infected_range": "4.13.16 ≤ Version < 4.13.18",
+          "fix_version": "4.13.18",
+          "source_component_id": "npm://hono:4.13.16",
+          "source_id": "npm://hono",
+          "component_physical_path": "sha256__cd524467584991ba774dfb53d4de047ac724007a4c4973268fbe77b08811bb31.tar.gz/opt/agentmemory/node_modules/hono/package.json",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": null,
+          "xray_id": "XRAY-1161915",
+          "summary": "Static path double decoding in Hono",
+          "component": "hono",
+          "severity": "Medium",
+          "cvss": 5.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+          "cwe": [
+            "CWE-174"
+          ],
+          "installed_version": "4.13.16",
+          "infected_range": "4.13.11 ≤ Version < 4.13.18",
+          "fix_version": "4.13.18",
+          "source_component_id": "npm://hono:4.13.16",
+          "source_id": "npm://hono",
+          "component_physical_path": "sha256__cd524467584991ba774dfb53d4de047ac724007a4c4973268fbe77b08811bb31.tar.gz/opt/agentmemory/node_modules/hono/package.json",
+          "applicability": "Not Covered"
+        }
+      ]
     }
   ],
   "component_treatments": {
@@ -12474,6 +12705,435 @@
         }
       },
       "remaining": "Rescan the exact published digest in Artifactory Xray."
+    },
+    {
+      "cve": "XRAY-1161920",
+      "source_package": "@opentelemetry/resources",
+      "suite": null,
+      "reported_packages": [
+        "@opentelemetry/resources"
+      ],
+      "reported_score": 7,
+      "reported_cwe": [
+        "CWE-426"
+      ],
+      "reported_fix_version": "2.12.1,3.1.1",
+      "reported_installed_version": "2.9.0",
+      "last_reviewed": "2026-12-01",
+      "tracker_url": "https://github.com/open-telemetry/opentelemetry-js/releases/tag/v2.12.1",
+      "official_fixed_version": "2.12.1,3.1.1",
+      "patch_sha256": null,
+      "images": {
+        "agentmemory-mcp": {
+          "treatment": "dependency-pin",
+          "fixed_version": "2.12.1",
+          "packages": [
+            "@opentelemetry/resources"
+          ],
+          "evidence": [
+            "images/agentmemory-server/Dockerfile.wolfi",
+            "images/agentmemory-server/verify-runtime-dependencies.mjs",
+            "images/agentmemory-server/SECURITY-20261201.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": null,
+          "scan_digest": null,
+          "latest_report_id": "agentmemory-mcp-xray-20261201",
+          "scan_result": "reported",
+          "remaining": "Verify the published image by exact digest in Xray."
+        }
+      },
+      "remaining": "Verify the published image by exact digest in Xray."
+    },
+    {
+      "cve": "XRAY-1179341",
+      "source_package": "hono",
+      "suite": null,
+      "reported_packages": [
+        "hono"
+      ],
+      "reported_score": 5.9,
+      "reported_cwe": [
+        "CWE-1321"
+      ],
+      "reported_fix_version": "4.1.2,4.13.23",
+      "reported_installed_version": "4.13.16",
+      "last_reviewed": "2026-12-01",
+      "tracker_url": "https://github.com/honojs/hono/releases/tag/v4.13.23",
+      "official_fixed_version": "4.1.2,4.13.23",
+      "patch_sha256": null,
+      "images": {
+        "agentmemory-mcp": {
+          "treatment": "dependency-pin",
+          "fixed_version": "4.13.23",
+          "packages": [
+            "hono"
+          ],
+          "evidence": [
+            "images/agentmemory-server/Dockerfile.wolfi",
+            "images/agentmemory-server/verify-runtime-dependencies.mjs",
+            "images/agentmemory-server/SECURITY-20261201.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": null,
+          "scan_digest": null,
+          "latest_report_id": "agentmemory-mcp-xray-20261201",
+          "scan_result": "reported",
+          "remaining": "Verify the published image by exact digest in Xray."
+        }
+      },
+      "remaining": "Verify the published image by exact digest in Xray."
+    },
+    {
+      "cve": "XRAY-1179340",
+      "source_package": "hono",
+      "suite": null,
+      "reported_packages": [
+        "hono"
+      ],
+      "reported_score": 5.3,
+      "reported_cwe": [
+        "CWE-436"
+      ],
+      "reported_fix_version": "4.13.23",
+      "reported_installed_version": "4.13.16",
+      "last_reviewed": "2026-12-01",
+      "tracker_url": "https://github.com/honojs/hono/releases/tag/v4.13.23",
+      "official_fixed_version": "4.13.23",
+      "patch_sha256": null,
+      "images": {
+        "agentmemory-mcp": {
+          "treatment": "dependency-pin",
+          "fixed_version": "4.13.23",
+          "packages": [
+            "hono"
+          ],
+          "evidence": [
+            "images/agentmemory-server/Dockerfile.wolfi",
+            "images/agentmemory-server/verify-runtime-dependencies.mjs",
+            "images/agentmemory-server/SECURITY-20261201.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": null,
+          "scan_digest": null,
+          "latest_report_id": "agentmemory-mcp-xray-20261201",
+          "scan_result": "reported",
+          "remaining": "Verify the published image by exact digest in Xray."
+        }
+      },
+      "remaining": "Verify the published image by exact digest in Xray."
+    },
+    {
+      "cve": "XRAY-1179339",
+      "source_package": "hono",
+      "suite": null,
+      "reported_packages": [
+        "hono"
+      ],
+      "reported_score": 5.3,
+      "reported_cwe": [
+        "CWE-863"
+      ],
+      "reported_fix_version": "4.13.23",
+      "reported_installed_version": "4.13.16",
+      "last_reviewed": "2026-12-01",
+      "tracker_url": "https://github.com/honojs/hono/releases/tag/v4.13.23",
+      "official_fixed_version": "4.13.23",
+      "patch_sha256": null,
+      "images": {
+        "agentmemory-mcp": {
+          "treatment": "dependency-pin",
+          "fixed_version": "4.13.23",
+          "packages": [
+            "hono"
+          ],
+          "evidence": [
+            "images/agentmemory-server/Dockerfile.wolfi",
+            "images/agentmemory-server/verify-runtime-dependencies.mjs",
+            "images/agentmemory-server/SECURITY-20261201.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": null,
+          "scan_digest": null,
+          "latest_report_id": "agentmemory-mcp-xray-20261201",
+          "scan_result": "reported",
+          "remaining": "Verify the published image by exact digest in Xray."
+        }
+      },
+      "remaining": "Verify the published image by exact digest in Xray."
+    },
+    {
+      "cve": "XRAY-1171910",
+      "source_package": "@hono/node-server",
+      "suite": null,
+      "reported_packages": [
+        "@hono/node-server"
+      ],
+      "reported_score": 5.3,
+      "reported_cwe": [
+        "CWE-248"
+      ],
+      "reported_fix_version": "2.1.11",
+      "reported_installed_version": "2.1.6",
+      "last_reviewed": "2026-12-01",
+      "tracker_url": "https://www.npmjs.com/package/@hono/node-server/v/2.1.11",
+      "official_fixed_version": "2.1.11",
+      "patch_sha256": null,
+      "images": {
+        "agentmemory-mcp": {
+          "treatment": "dependency-pin",
+          "fixed_version": "2.1.11",
+          "packages": [
+            "@hono/node-server"
+          ],
+          "evidence": [
+            "images/agentmemory-server/Dockerfile.wolfi",
+            "images/agentmemory-server/verify-runtime-dependencies.mjs",
+            "images/agentmemory-server/SECURITY-20261201.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": null,
+          "scan_digest": null,
+          "latest_report_id": "agentmemory-mcp-xray-20261201",
+          "scan_result": "reported",
+          "remaining": "Verify the published image by exact digest in Xray."
+        }
+      },
+      "remaining": "Verify the published image by exact digest in Xray."
+    },
+    {
+      "cve": "XRAY-1171855",
+      "source_package": "@hono/node-server",
+      "suite": null,
+      "reported_packages": [
+        "@hono/node-server"
+      ],
+      "reported_score": 5.3,
+      "reported_cwe": [
+        "CWE-775"
+      ],
+      "reported_fix_version": "2.1.10",
+      "reported_installed_version": "2.1.6",
+      "last_reviewed": "2026-12-01",
+      "tracker_url": "https://www.npmjs.com/package/@hono/node-server/v/2.1.11",
+      "official_fixed_version": "2.1.10",
+      "patch_sha256": null,
+      "images": {
+        "agentmemory-mcp": {
+          "treatment": "dependency-pin",
+          "fixed_version": "2.1.11",
+          "packages": [
+            "@hono/node-server"
+          ],
+          "evidence": [
+            "images/agentmemory-server/Dockerfile.wolfi",
+            "images/agentmemory-server/verify-runtime-dependencies.mjs",
+            "images/agentmemory-server/SECURITY-20261201.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": null,
+          "scan_digest": null,
+          "latest_report_id": "agentmemory-mcp-xray-20261201",
+          "scan_result": "reported",
+          "remaining": "Verify the published image by exact digest in Xray."
+        }
+      },
+      "remaining": "Verify the published image by exact digest in Xray."
+    },
+    {
+      "cve": "XRAY-1161923",
+      "source_package": "hono",
+      "suite": null,
+      "reported_packages": [
+        "hono"
+      ],
+      "reported_score": 5.3,
+      "reported_cwe": [
+        "CWE-400"
+      ],
+      "reported_fix_version": "4.13.18",
+      "reported_installed_version": "4.13.16",
+      "last_reviewed": "2026-12-01",
+      "tracker_url": "https://github.com/honojs/hono/releases/tag/v4.13.23",
+      "official_fixed_version": "4.13.18",
+      "patch_sha256": null,
+      "images": {
+        "agentmemory-mcp": {
+          "treatment": "dependency-pin",
+          "fixed_version": "4.13.23",
+          "packages": [
+            "hono"
+          ],
+          "evidence": [
+            "images/agentmemory-server/Dockerfile.wolfi",
+            "images/agentmemory-server/verify-runtime-dependencies.mjs",
+            "images/agentmemory-server/SECURITY-20261201.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": null,
+          "scan_digest": null,
+          "latest_report_id": "agentmemory-mcp-xray-20261201",
+          "scan_result": "reported",
+          "remaining": "Verify the published image by exact digest in Xray."
+        }
+      },
+      "remaining": "Verify the published image by exact digest in Xray."
+    },
+    {
+      "cve": "XRAY-1161922",
+      "source_package": "hono",
+      "suite": null,
+      "reported_packages": [
+        "hono"
+      ],
+      "reported_score": 5.3,
+      "reported_cwe": [
+        "CWE-20"
+      ],
+      "reported_fix_version": "4.13.18",
+      "reported_installed_version": "4.13.16",
+      "last_reviewed": "2026-12-01",
+      "tracker_url": "https://github.com/honojs/hono/releases/tag/v4.13.23",
+      "official_fixed_version": "4.13.18",
+      "patch_sha256": null,
+      "images": {
+        "agentmemory-mcp": {
+          "treatment": "dependency-pin",
+          "fixed_version": "4.13.23",
+          "packages": [
+            "hono"
+          ],
+          "evidence": [
+            "images/agentmemory-server/Dockerfile.wolfi",
+            "images/agentmemory-server/verify-runtime-dependencies.mjs",
+            "images/agentmemory-server/SECURITY-20261201.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": null,
+          "scan_digest": null,
+          "latest_report_id": "agentmemory-mcp-xray-20261201",
+          "scan_result": "reported",
+          "remaining": "Verify the published image by exact digest in Xray."
+        }
+      },
+      "remaining": "Verify the published image by exact digest in Xray."
+    },
+    {
+      "cve": "XRAY-1161917",
+      "source_package": "@hono/node-server",
+      "suite": null,
+      "reported_packages": [
+        "@hono/node-server"
+      ],
+      "reported_score": 5.3,
+      "reported_cwe": [
+        "CWE-174"
+      ],
+      "reported_fix_version": "2.1.7",
+      "reported_installed_version": "2.1.6",
+      "last_reviewed": "2026-12-01",
+      "tracker_url": "https://www.npmjs.com/package/@hono/node-server/v/2.1.11",
+      "official_fixed_version": "2.1.7",
+      "patch_sha256": null,
+      "images": {
+        "agentmemory-mcp": {
+          "treatment": "dependency-pin",
+          "fixed_version": "2.1.11",
+          "packages": [
+            "@hono/node-server"
+          ],
+          "evidence": [
+            "images/agentmemory-server/Dockerfile.wolfi",
+            "images/agentmemory-server/verify-runtime-dependencies.mjs",
+            "images/agentmemory-server/SECURITY-20261201.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": null,
+          "scan_digest": null,
+          "latest_report_id": "agentmemory-mcp-xray-20261201",
+          "scan_result": "reported",
+          "remaining": "Verify the published image by exact digest in Xray."
+        }
+      },
+      "remaining": "Verify the published image by exact digest in Xray."
+    },
+    {
+      "cve": "XRAY-1161916",
+      "source_package": "hono",
+      "suite": null,
+      "reported_packages": [
+        "hono"
+      ],
+      "reported_score": 5.3,
+      "reported_cwe": [
+        "CWE-288"
+      ],
+      "reported_fix_version": "4.13.18",
+      "reported_installed_version": "4.13.16",
+      "last_reviewed": "2026-12-01",
+      "tracker_url": "https://github.com/honojs/hono/releases/tag/v4.13.23",
+      "official_fixed_version": "4.13.18",
+      "patch_sha256": null,
+      "images": {
+        "agentmemory-mcp": {
+          "treatment": "dependency-pin",
+          "fixed_version": "4.13.23",
+          "packages": [
+            "hono"
+          ],
+          "evidence": [
+            "images/agentmemory-server/Dockerfile.wolfi",
+            "images/agentmemory-server/verify-runtime-dependencies.mjs",
+            "images/agentmemory-server/SECURITY-20261201.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": null,
+          "scan_digest": null,
+          "latest_report_id": "agentmemory-mcp-xray-20261201",
+          "scan_result": "reported",
+          "remaining": "Verify the published image by exact digest in Xray."
+        }
+      },
+      "remaining": "Verify the published image by exact digest in Xray."
+    },
+    {
+      "cve": "XRAY-1161915",
+      "source_package": "hono",
+      "suite": null,
+      "reported_packages": [
+        "hono"
+      ],
+      "reported_score": 5.3,
+      "reported_cwe": [
+        "CWE-174"
+      ],
+      "reported_fix_version": "4.13.18",
+      "reported_installed_version": "4.13.16",
+      "last_reviewed": "2026-12-01",
+      "tracker_url": "https://github.com/honojs/hono/releases/tag/v4.13.23",
+      "official_fixed_version": "4.13.18",
+      "patch_sha256": null,
+      "images": {
+        "agentmemory-mcp": {
+          "treatment": "dependency-pin",
+          "fixed_version": "4.13.23",
+          "packages": [
+            "hono"
+          ],
+          "evidence": [
+            "images/agentmemory-server/Dockerfile.wolfi",
+            "images/agentmemory-server/verify-runtime-dependencies.mjs",
+            "images/agentmemory-server/SECURITY-20261201.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": null,
+          "scan_digest": null,
+          "latest_report_id": "agentmemory-mcp-xray-20261201",
+          "scan_result": "reported",
+          "remaining": "Verify the published image by exact digest in Xray."
+        }
+      },
+      "remaining": "Verify the published image by exact digest in Xray."
     }
   ]
 }
