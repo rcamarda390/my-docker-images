@@ -1,9 +1,9 @@
 # File: images/slim-docker-vsix/image.yaml
 name: slim-docker-vsix
-upstream_version: 1.38.0
+upstream_version: 1.48.1
 revision: 1
 build_args:
-  VSIX_SHA256: 815b3ab3658f75ca071b4000e39f4f2a41486d3c90cc3bb2a4519c9b90abe8f6
+  VSIX_SHA256: 84ea4192862845b664a1680d1db55362be3ff4c11e985fb6bcdf9ba6411e02f4
 publish:
   ghcr: true
   dockerhub: true

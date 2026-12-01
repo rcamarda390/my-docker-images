@@ -6,12 +6,12 @@ Holds ONE extension at a time, swapped per Xray scan.
 
 ## Microsoft SQL Server (mssql)
 
-Official Marketplace VSIX `ms-mssql.mssql` 1.38.0. No rebuild. No modification.
+Official Marketplace VSIX `ms-mssql.mssql` 1.48.1. No rebuild. No modification.
 Marketplace gzip transport decoded, then SHA-256 checked against VSIX_SHA256 in image.yaml. Mismatch rejects build.
 
-VSIX: `/slim/payload/vsix/ms-mssql.mssql-1.38.0/ms-mssql.mssql-1.38.0.vsix`
-Unpacked: `/slim/payload/unpacked/ms-mssql.mssql-1.38.0/`
-Evidence: `/slim/metadata/ms-mssql.mssql-1.38.0/`
+VSIX: `/slim/payload/vsix/ms-mssql.mssql-1.48.1/ms-mssql.mssql-1.48.1.vsix`
+Unpacked: `/slim/payload/unpacked/ms-mssql.mssql-1.48.1/`
+Evidence: `/slim/metadata/ms-mssql.mssql-1.48.1/`
 
 Evidence files: `mssql.cdx.json` (CycloneDX from package.json manifests), `files.json`, `package-manifests.json`, `native-binaries.json`, `SHA256SUMS`, `coverage.json`, `manifest.json`.
 Bundled/minified deps may lack manifests; Xray binary analysis authoritative.
