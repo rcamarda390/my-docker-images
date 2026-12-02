@@ -1,10 +1,10 @@
 name: headroom-mcp
 upstream_version: 0.45.0
-revision: 4
+revision: 5
 build_args:
   BASELINE: "false"
   HEADROOM_COMMIT: ce0460cfa8598dc939243dbc7aec4b2d35f4e44a
-  LITELLM_VERSION: 1.111.1
+  LITELLM_VERSION: 1.112.0
   GLIBC_SOURCE_SUITE: forky
   GLIBC_DEBIAN_VERSION: 2.43-7
   GLIBC_BACKPORT_VERSION: 2.43-7+rcamarda1
