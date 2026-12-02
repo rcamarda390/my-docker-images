@@ -33,8 +33,8 @@ RUN UV_NO_MANAGED_PYTHON=1 uv venv --python /usr/bin/python3 /opt/litellm \
     && /opt/litellm/bin/python -c 'import litellm; import litellm.proxy.proxy_server'
 
 COPY patch-litellm-jwt-email.py /tmp/patch-litellm-jwt-email.py
-RUN /opt/litellm/bin/python /tmp/patch-litellm-jwt-email.py /opt/litellm/lib/python*/site-packages/litellm/proxy/auth/handle_jwt.py \
-    && /opt/litellm/bin/python -c 'import litellm.proxy.auth.handle_jwt' \
+RUN /opt/litellm/bin/python /tmp/patch-litellm-jwt-email.py /opt/litellm/lib/python*/site-packages/litellm/proxy/auth/jwt.py \
+    && /opt/litellm/bin/python -c 'import litellm.proxy.auth.jwt' \
     && rm /tmp/patch-litellm-jwt-email.py
 
 FROM ${WOLFI_IMAGE} AS runtime
@@ -63,7 +63,7 @@ RUN set -eu; \
 
 COPY --from=builder /opt/litellm /opt/litellm
 COPY patch-litellm-jwt-email.py /tmp/patch-litellm-jwt-email.py
-RUN /opt/litellm/bin/python /tmp/patch-litellm-jwt-email.py /opt/litellm/lib/python*/site-packages/litellm/proxy/auth/handle_jwt.py --verify \
+RUN /opt/litellm/bin/python /tmp/patch-litellm-jwt-email.py /opt/litellm/lib/python*/site-packages/litellm/proxy/auth/jwt.py --verify \
     && rm /tmp/patch-litellm-jwt-email.py
 
 ENV PATH="/opt/litellm/bin:${PATH}" \
