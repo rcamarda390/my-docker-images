@@ -9,7 +9,7 @@ ARG HEADROOM_COMMIT=17d38e5699b7d7c69ac6addcd762f39e42dd7f00
 # revision reset to 1; the post-scan evaluation PR sets it back to false.
 # Only "true" and "false" are valid: the value selects a stage name below.
 ARG BASELINE=false
-ARG LITELLM_VERSION=1.111.1
+ARG LITELLM_VERSION=1.112.0
 ARG PYTHON_VERSION=3.13.15
 ARG PYTHON_ABI=3.13
 ARG DEBIAN_SUITE=trixie
@@ -321,7 +321,7 @@ RUN set -eux; \
 # Transformers 5.17.0 still trusts local checkpoint weight_map paths.
 COPY patch-transformers-shards.py patch-litellm-jwt-email.py security-regression.py /tmp/
 RUN if [ "${BASELINE}" != true ]; then \
-      PATH="/opt/venv/bin:${PATH}" python /tmp/patch-litellm-jwt-email.py /opt/venv/lib/python*/site-packages/litellm/proxy/auth/handle_jwt.py \
+      PATH="/opt/venv/bin:${PATH}" python /tmp/patch-litellm-jwt-email.py /opt/venv/lib/python*/site-packages/litellm/proxy/auth/jwt.py \
       && PATH="/opt/venv/bin:${PATH}" python /tmp/patch-transformers-shards.py \
       && PATH="/opt/venv/bin:${PATH}" python /tmp/security-regression.py packages; \
     fi
@@ -638,7 +638,7 @@ RUN rm -f /usr/local/lib/python${PYTHON_ABI}/lib-dynload/_uuid*.so \
     && PATH="/opt/venv/bin:${PATH}" python /tmp/verify-runtime-unused.py \
     && dpkg --purge --force-depends --force-remove-essential --force-remove-protected --force-bad-path \
       util-linux mount bsdutils libmount1 libblkid1 libsmartcols1 libuuid1 coreutils \
-    && PATH="/opt/venv/bin:${PATH}" python /tmp/patch-litellm-jwt-email.py /opt/venv/lib/python*/site-packages/litellm/proxy/auth/handle_jwt.py --verify \
+    && PATH="/opt/venv/bin:${PATH}" python /tmp/patch-litellm-jwt-email.py /opt/venv/lib/python*/site-packages/litellm/proxy/auth/jwt.py --verify \
     && PATH="/opt/venv/bin:${PATH}" python /tmp/security-regression.py runtime \
     && /usr/local/bin/verify-glibc-regex \
     && PATH="/opt/venv/bin:${PATH}" python -c "from pathlib import Path; Path('/tmp/verify-runtime-unused.py').unlink(); Path('/tmp/security-regression.py').unlink(); Path('/tmp/patch-litellm-jwt-email.py').unlink()"
