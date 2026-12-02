@@ -2,7 +2,7 @@
 
 ARG WOLFI_IMAGE=cgr.dev/chainguard/wolfi-base@sha256:65e1acb87a2bf356b92c5f70f3980f03b4bb51dfd483c834e01557525f15c1d9
 ARG UV_IMAGE=ghcr.io/astral-sh/uv:0.11.7@sha256:240fb85ab0f263ef12f492d8476aa3a2e4e1e333f7d67fbdd923d00a506a516a
-ARG LITELLM_VERSION=1.111.1
+ARG LITELLM_VERSION=1.112.0
 
 FROM ${UV_IMAGE} AS uvbin
 
@@ -33,8 +33,8 @@ RUN UV_NO_MANAGED_PYTHON=1 uv venv --python /usr/bin/python3 /opt/litellm \
     && /opt/litellm/bin/python -c 'import litellm; import litellm.proxy.proxy_server'
 
 COPY patch-litellm-jwt-email.py /tmp/patch-litellm-jwt-email.py
-RUN /opt/litellm/bin/python /tmp/patch-litellm-jwt-email.py /opt/litellm/lib/python*/site-packages/litellm/proxy/auth/handle_jwt.py \
-    && /opt/litellm/bin/python -c 'import litellm.proxy.auth.handle_jwt' \
+RUN /opt/litellm/bin/python /tmp/patch-litellm-jwt-email.py /opt/litellm/lib/python*/site-packages/litellm/proxy/auth/jwt.py \
+    && /opt/litellm/bin/python -c 'import litellm.proxy.auth.jwt' \
     && rm /tmp/patch-litellm-jwt-email.py
 
 FROM ${WOLFI_IMAGE} AS runtime
@@ -63,7 +63,7 @@ RUN set -eu; \
 
 COPY --from=builder /opt/litellm /opt/litellm
 COPY patch-litellm-jwt-email.py /tmp/patch-litellm-jwt-email.py
-RUN /opt/litellm/bin/python /tmp/patch-litellm-jwt-email.py /opt/litellm/lib/python*/site-packages/litellm/proxy/auth/handle_jwt.py --verify \
+RUN /opt/litellm/bin/python /tmp/patch-litellm-jwt-email.py /opt/litellm/lib/python*/site-packages/litellm/proxy/auth/jwt.py --verify \
     && rm /tmp/patch-litellm-jwt-email.py
 
 ENV PATH="/opt/litellm/bin:${PATH}" \
