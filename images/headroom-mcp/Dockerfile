@@ -321,7 +321,7 @@ RUN set -eux; \
 # Transformers 5.17.0 still trusts local checkpoint weight_map paths.
 COPY patch-transformers-shards.py patch-litellm-jwt-email.py security-regression.py /tmp/
 RUN if [ "${BASELINE}" != true ]; then \
-      PATH="/opt/venv/bin:${PATH}" python /tmp/patch-litellm-jwt-email.py /opt/venv/lib/python*/site-packages/litellm/proxy/auth/handle_jwt.py \
+      PATH="/opt/venv/bin:${PATH}" python /tmp/patch-litellm-jwt-email.py /opt/venv/lib/python*/site-packages/litellm/proxy/auth/jwt.py \
       && PATH="/opt/venv/bin:${PATH}" python /tmp/patch-transformers-shards.py \
       && PATH="/opt/venv/bin:${PATH}" python /tmp/security-regression.py packages; \
     fi
@@ -638,7 +638,7 @@ RUN rm -f /usr/local/lib/python${PYTHON_ABI}/lib-dynload/_uuid*.so \
     && PATH="/opt/venv/bin:${PATH}" python /tmp/verify-runtime-unused.py \
     && dpkg --purge --force-depends --force-remove-essential --force-remove-protected --force-bad-path \
       util-linux mount bsdutils libmount1 libblkid1 libsmartcols1 libuuid1 coreutils \
-    && PATH="/opt/venv/bin:${PATH}" python /tmp/patch-litellm-jwt-email.py /opt/venv/lib/python*/site-packages/litellm/proxy/auth/handle_jwt.py --verify \
+    && PATH="/opt/venv/bin:${PATH}" python /tmp/patch-litellm-jwt-email.py /opt/venv/lib/python*/site-packages/litellm/proxy/auth/jwt.py --verify \
     && PATH="/opt/venv/bin:${PATH}" python /tmp/security-regression.py runtime \
     && /usr/local/bin/verify-glibc-regex \
     && PATH="/opt/venv/bin:${PATH}" python -c "from pathlib import Path; Path('/tmp/verify-runtime-unused.py').unlink(); Path('/tmp/security-regression.py').unlink(); Path('/tmp/patch-litellm-jwt-email.py').unlink()"
