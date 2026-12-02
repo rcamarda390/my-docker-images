@@ -9,7 +9,7 @@ ARG HEADROOM_COMMIT=17d38e5699b7d7c69ac6addcd762f39e42dd7f00
 # revision reset to 1; the post-scan evaluation PR sets it back to false.
 # Only "true" and "false" are valid: the value selects a stage name below.
 ARG BASELINE=false
-ARG LITELLM_VERSION=1.111.1
+ARG LITELLM_VERSION=1.112.0
 ARG PYTHON_VERSION=3.13.15
 ARG PYTHON_ABI=3.13
 ARG DEBIAN_SUITE=trixie
