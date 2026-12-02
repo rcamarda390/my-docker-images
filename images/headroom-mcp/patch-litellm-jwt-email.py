@@ -19,6 +19,62 @@ def method(source, class_name, name):
     return node
 
 
+def module_function(source, name):
+    node, = [node for node in ast.parse(source).body
+             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name == name]
+    return node
+
+
+def verify_upstream_auth_core(source, source_path):
+    """LiteLLM 1.112+ moved JWT admission into gateway-auth-core.
+
+    The old JWTHandler patch point no longer exists. Verify the installed Python/Rust
+    boundary carries email_verified into the collision-safe repository resolver and
+    that untrusted truthy values are not normalized as verified.
+    """
+    tree = ast.parse(source)
+    claim_reading, = [node for node in tree.body
+                      if isinstance(node, ast.ClassDef) and node.name == "ClaimReading"]
+    assert any(isinstance(node, ast.FunctionDef) and node.name == "get_user_email"
+               for node in claim_reading.body)
+
+    auth_source = source_path.with_name("auth_checks.py").read_text()
+    host_source = (source_path.parent / "host" / "answer.py").read_text()
+    repository_source = (source_path.parents[2] / "repositories" / "user_repository.py").read_text()
+
+    # The Rust core's host question must carry the verification claim through the
+    # Python boundary, and auth_checks must pass it to the collision-safe resolver.
+    assert "read_email_verified(email_verified)" in host_source
+    assert "email_verified=email_verified" in auth_source
+    assert "UserRepository(prisma_client).resolve_for_auth(" in auth_source
+    assert "email_verified=email_verified" in repository_source
+    assert "RustUserRepository).resolve(" in repository_source
+    assert "links_any_user=_email_fallback_links_any_user()" in auth_source
+
+    read_verified = copy.deepcopy(module_function(auth_source, "read_email_verified"))
+    read_verified.decorator_list = []
+
+    def str_to_bool(value):
+        normalized = value.strip().lower()
+        if normalized == "true":
+            return True
+        if normalized == "false":
+            return False
+        return None
+
+    namespace = {"str_to_bool": str_to_bool, "object": object, "bool": bool}
+    exec(compile(ast.Module(body=[read_verified], type_ignores=[]),
+                 "<installed email verification normalizer>", "exec",
+                 flags=__future__.annotations.compiler_flag), namespace)
+    normalize = namespace["read_email_verified"]
+    assert normalize(True) is True
+    for value in (None, False, 0, 1, {}, [], "yes", ""):
+        assert normalize(value) is not True
+    assert normalize("true") is True and normalize("false") is False
+
+    print("CVE-2026-93355: upstream gateway-auth-core verification and collision-safe resolver chain validated")
+
+
 def verify(source, auth_source):
     # Execute the installed methods' actual code; isolate provider/database imports.
     email = copy.deepcopy(method(source, "JWTHandler", "get_user_email"))
@@ -127,6 +183,10 @@ def main():
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
     source = args.source.read_text()
+    if args.source.name == "jwt.py":
+        assert MARKER not in source, "Legacy carry unexpectedly present in upstream auth core"
+        verify_upstream_auth_core(source, args.source)
+        return
     auth_source = args.source.with_name("auth_checks.py").read_text()
     if not args.verify:
         assert MARKER not in source, "Already patched"
