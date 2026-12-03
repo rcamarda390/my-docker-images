@@ -98,6 +98,10 @@ on:
         required: false
         default: 15
         type: number
+      docker_engine_version:
+        required: false
+        default: ''
+        type: string
       run_smoke_test:
         required: false
         default: true
@@ -435,6 +439,12 @@ jobs:
             python -m pip install --disable-pip-version-check -r "$PREPARE_REQUIREMENTS"
           fi
           python "$PREPARE_SCRIPT"
+
+      - name: Set up requested Docker Engine
+        if: inputs.docker_engine_version != ''
+        uses: docker/setup-docker-action@v5
+        with:
+          version: ${{ inputs.docker_engine_version }}
 
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
