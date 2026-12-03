@@ -17,7 +17,7 @@ class PrepareTests(unittest.TestCase):
         with zipfile.ZipFile(archive, 'w') as z:
             z.writestr('extension/package.json', json.dumps({
                 'name': 'codeburn', 'publisher': 'codeburn',
-                'version': '1.0.2', 'engines': {'vscode': '^1.98.0'}}))
+                'version': '1.0.3', 'engines': {'vscode': '^1.98.0'}}))
             z.writestr('extension/node_modules/example/package.json',
                        json.dumps({'name': 'example', 'version': '1.2.3'}))
             z.writestr('extension/native/example', b'\x7fELFfixture')
@@ -28,7 +28,7 @@ class PrepareTests(unittest.TestCase):
         script = Path(__file__).with_name('prepare.py')
         source = root / 'input.zip'
         source.write_bytes(data)
-        with patch.object(sys, 'argv', [str(script), '1.0.2', digest, str(source), str(root)]):
+        with patch.object(sys, 'argv', [str(script), '1.0.3', digest, str(source), str(root)]):
             runpy.run_path(str(script), run_name='__main__')
 
     def test_preserve_archive_and_dependency_identity(self):
