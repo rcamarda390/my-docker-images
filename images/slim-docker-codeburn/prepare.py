@@ -1,5 +1,5 @@
 # File: images/slim-docker-vsix/prepare.py
-"""Unpack the checked-in CodeBurn VSIX for Xray inspection."""
+"""Verify and unpack the official CodeBurn VSIX for Xray inspection."""
 import hashlib
 import json
 import sys
@@ -142,9 +142,9 @@ write_json(
         "package_manifests": len(package_manifests),
         "sbom_components": len(components),
         "native_binaries": len(native_binaries),
-        "custom_rebuild": True,
+        "custom_rebuild": False,
         "limitations": [
-            "Downstream VSIX repack replaces five external CLI dependencies; plugin default uses prefault for Zod 4 compatibility.",
+            "Official Marketplace archive is preserved byte-for-byte without a downstream rebuild.",
             "CycloneDX components come from package.json manifests physically present in the extracted VSIX.",
             "Bundled/minified dependencies without package manifests may require Xray binary/content analysis.",
             "Xray detection and embedded SBOM aggregation must be verified in the deployed JFrog instance.",
@@ -157,13 +157,13 @@ write_json(
         "software": "codeburn.codeburn",
         "version": version,
         "target_platform": "universal",
-        "method": "downstream-security-repack",
+        "method": "official-marketplace-vsix",
         "source_url": url,
         "install_step": "VS Code: Install from VSIX",
         "vsix": f"/slim/payload/vsix/{identity}/{identity}.vsix",
         "unpacked": f"/slim/payload/unpacked/{identity}",
         "metadata": f"/slim/metadata/{identity}",
-        "original_vsix_sha256": "2ba28c0750433108639fe5af698f3e00ec23d494ac4cb39d67d56382e4f364ee",
+        "original_vsix_sha256": digest,
         "sha256": digest,
     },
 )
