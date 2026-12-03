@@ -8,7 +8,7 @@ RUN . /etc/os-release && test "$VERSION_CODENAME" = trixie \
   && removals="weston xwayland-run xwayland libwinpr3-3 libfreerdp3-3 libfreerdp-server3-3" \
   && apt-get -s purge $removals > /tmp/pywine-purge.plan \
   && cat /tmp/pywine-purge.plan \
-  && awk '/^Inst / { bad=1 } /^(Remv|Purg) / && $2 !~ /^(weston|xwayland-run|xwayland|libwinpr3-3|libfreerdp3-3|libfreerdp-server3-3|libweston-[0-9]+)(:[a-z0-9]+)?$/ { bad=1 } END { exit bad }' /tmp/pywine-purge.plan \
+  && awk '/^Inst / { bad=1 } /^(Remv|Purg) / && $2 !~ /^(weston|xwayland-run|xwayland|libwinpr3-3|libfreerdp3-3|libfreerdp-server3-3|libweston-14-0)(:[a-z0-9]+)?$/ { bad=1 } END { exit bad }' /tmp/pywine-purge.plan \
   && apt-get purge -y $removals \
   && rm -f /tmp/pywine-purge.plan \
   && rm -rf /var/lib/apt/lists/*
