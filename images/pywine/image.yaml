@@ -1,8 +1,9 @@
 name: pywine
 upstream_version: 3.14.10
-revision: 2
+revision: 3
 build_args:
-  WINE_BASE: "docker.io/tobix/wine:stable@sha256:3664ecab9bd8132da05d9cc5086a53522fce46cab6b52912128a631a719156ae"
+  DEBIAN_BASE: "docker.io/library/debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0"
+  WINE_VERSION: "11.0.0.0~trixie-1"
   PIP_VERSION: "26.2.2"
   SETUPTOOLS_VERSION: "84.1.0"
   PYINSTALLER_VERSION: "6.22.1"

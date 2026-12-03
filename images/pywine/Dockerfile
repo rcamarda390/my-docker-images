@@ -1,17 +1,26 @@
-ARG WINE_BASE
-FROM ${WINE_BASE}
+ARG DEBIAN_BASE
+FROM ${DEBIAN_BASE}
 LABEL org.opencontainers.image.source="https://github.com/rcamarda390/my-docker-images"
 
+ARG WINE_VERSION
 RUN . /etc/os-release && test "$VERSION_CODENAME" = trixie \
+  && dpkg --add-architecture i386 \
   && apt-get update \
   && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y --with-new-pkgs \
-  && removals="weston xwayland-run xwayland libwinpr3-3 libfreerdp3-3 libfreerdp-server3-3" \
-  && apt-get -s purge $removals > /tmp/pywine-purge.plan \
-  && cat /tmp/pywine-purge.plan \
-  && awk '/^Inst / { bad=1 } /^(Remv|Purg) / && $2 !~ /^(weston|xwayland-run|xwayland|libwinpr3-3|libfreerdp3-3|libfreerdp-server3-3|libweston-14-0)(:[a-z0-9]+)?$/ { bad=1 } END { exit bad }' /tmp/pywine-purge.plan \
-  && apt-get purge -y $removals \
-  && rm -f /tmp/pywine-purge.plan \
+  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    ca-certificates curl fonts-liberation unzip xauth xvfb \
+  && curl --fail --silent --show-error --location \
+    https://dl.winehq.org/wine-builds/winehq.key -o /usr/share/keyrings/winehq.asc \
+  && echo 'd965d646defe94b3dfba6d5b4406900ac6c81065428bf9d9303ad7a72ee8d1b8  /usr/share/keyrings/winehq.asc' \
+    | sha256sum -c - \
+  && echo 'deb [arch=amd64,i386 signed-by=/usr/share/keyrings/winehq.asc] https://dl.winehq.org/wine-builds/debian/ trixie main' \
+    > /etc/apt/sources.list.d/winehq.list \
+  && apt-get update \
+  && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+    "winehq-stable=${WINE_VERSION}" "wine-stable-amd64=${WINE_VERSION}" "wine-stable-i386:i386=${WINE_VERSION}" \
+  && apt-get clean \
   && rm -rf /var/lib/apt/lists/*
+
 LABEL org.opencontainers.image.authors="Tobias Gruetzmacher <tobias-docker@23.gs>"
 
 ENV WINEDEBUG=-all

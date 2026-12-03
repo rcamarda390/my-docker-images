@@ -6,8 +6,9 @@ trap 'rm -rf "$workdir"' EXIT
 cd "$workdir"
 
 printf '%s\n' 'print("pywine-smoke-ok")' > smoke.py
-for package in weston libweston-14-0 xwayland-run xwayland libwinpr3-3 libfreerdp3-3 libfreerdp-server3-3; do
-  if dpkg-query -W -f='${db:Status-Status}\n' "$package" 2>/dev/null | grep -qx installed; then
+for package in weston libweston-14-0 xwayland-run xwayland libwinpr3-3 libfreerdp3-3 libfreerdp-server3-3 \
+  libavcodec61 libavfilter10 libavformat61 libavutil59 libpostproc58 libswresample5 libswscale8; do
+  if dpkg-query -W -f='${db:Status-Status}\n' "$package" "$package:i386" 2>/dev/null | grep -qx installed; then
     echo "Unexpected runtime package: $package" >&2
     exit 1
   fi
