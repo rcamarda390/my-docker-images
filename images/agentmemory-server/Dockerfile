@@ -252,6 +252,7 @@ COPY --chmod=0755 verify-runtime-dependencies.mjs /tmp/verify-runtime-dependenci
 COPY --chmod=0644 patch-iii-otel2.mjs /tmp/patch-iii-otel2.mjs
 COPY --chmod=0644 verify-otel-runtime.mjs /opt/agentmemory/verify-otel-runtime.mjs
 COPY --chmod=0644 patch-zod-output-limits.mjs /tmp/patch-zod-output-limits.mjs
+COPY --chmod=0644 patch-graph-extraction-gate.mjs /tmp/patch-graph-extraction-gate.mjs
 RUN printf '{"name":"agentmemory-deploy","version":"1.0.0","private":true,"overrides":{"iii-sdk":"%s","adm-zip":"0.6.1","proxy-addr":"2.0.8","@modelcontextprotocol/sdk":"1.32.0","hono":"4.13.23","@hono/node-server":"2.1.11","fast-uri":"3.1.8","brace-expansion":"5.0.9","ip-address":"10.7.4","sharp":"0.35.5","tar":"7.5.21","undici":"6.28.0","@opentelemetry/propagator-jaeger":"2.12.1","@opentelemetry/core":"2.12.1","@opentelemetry/context-async-hooks":"2.12.1","@opentelemetry/propagator-b3":"2.12.1","@opentelemetry/resources":"2.12.1","@opentelemetry/sdk-metrics":"2.12.1","@opentelemetry/sdk-trace-base":"2.12.1","@opentelemetry/sdk-trace-node":"2.12.1","@opentelemetry/api-logs":"0.223.1","@opentelemetry/instrumentation":"0.223.1","@opentelemetry/otlp-transformer":"0.223.1","@opentelemetry/sdk-logs":"0.223.1"}}\n' "${III_SDK_VERSION}" > package.json \
  && npm install "@agentmemory/agentmemory@${AGENTMEMORY_VERSION}" "@huggingface/transformers@${TRANSFORMERS_VERSION}" --include=optional --no-fund --no-audit \
  && test "$(node -p "require('./node_modules/iii-sdk/package.json').version")" = "${III_SDK_VERSION}" \
@@ -261,8 +262,9 @@ RUN printf '{"name":"agentmemory-deploy","version":"1.0.0","private":true,"overr
  && node /opt/agentmemory/verify-otel-runtime.mjs \
  && node /opt/agentmemory/verify-otel-runtime.mjs cjs \
  && node /tmp/patch-zod-output-limits.mjs \
+ && node /tmp/patch-graph-extraction-gate.mjs \
  && node --input-type=module -e "await import('iii-sdk'); console.log('iii-sdk runtime import OK')" \
- && rm /tmp/verify-runtime-dependencies.mjs /tmp/patch-zod-output-limits.mjs /tmp/patch-iii-otel2.mjs \
+ && rm /tmp/patch-graph-extraction-gate.mjs /tmp/verify-runtime-dependencies.mjs /tmp/patch-zod-output-limits.mjs /tmp/patch-iii-otel2.mjs \
  && ln -s /opt/agentmemory/node_modules/.bin/agentmemory /usr/local/bin/agentmemory
 
 # npm, npx, and corepack are build-time tools only. They bring their own
