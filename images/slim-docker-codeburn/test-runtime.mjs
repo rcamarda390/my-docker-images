@@ -27,7 +27,7 @@ const bundle = readFileSync(join(root, 'dist/main.js'), 'utf8');
 const start = bundle.indexOf('    pluginManifestSchema = z.object({');
 const end = bundle.indexOf('\n  }\n});', start);
 assert.ok(start >= 0 && end > start);
-const pluginSchema = new Function('z', 'SUBCOMMAND', 'DOTTED_KEY', 'let pluginManifestSchema;\n' + bundle.slice(start, end) + '\nreturn pluginManifestSchema;')(z, /^[a-z][a-z0-9-]{0,31}$/, /^[a-z][a-z0-9]*(?:[._][a-z0-9]+)+$/);
+const pluginSchema = new Function('z', 'SUBCOMMAND', 'DOTTED_KEY', 'PLUGIN_NAME', 'let pluginManifestSchema;\n' + bundle.slice(start, end) + '\nreturn pluginManifestSchema;')(z, /^[a-z][a-z0-9-]{0,31}$/, /^[a-z][a-z0-9]*(?:[._][a-z0-9]+)+$/, /^[a-z][a-z0-9-]{0,63}$/);
 const plugin = {name: 'fixture', version: '1.0.0', cliCompat: '>=0.9.0'};
 const defaults = {commands: [], syncAttributes: [], payloadSections: [], spanKinds: []};
 assert.deepEqual(pluginSchema.parse(plugin).capabilities, defaults);
