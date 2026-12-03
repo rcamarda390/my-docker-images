@@ -7,14 +7,14 @@
 # until its scan is reviewed.
 
 ARG WOLFI_IMAGE=cgr.dev/chainguard/wolfi-base@sha256:65e1acb87a2bf356b92c5f70f3980f03b4bb51dfd483c834e01557525f15c1d9
-ARG BIFROST_VERSION=2.7.0
-ARG BIFROST_COMMIT=d979e72f205e5ae445002af5cd60d37ee09d22da
+ARG BIFROST_VERSION=2.8.0
+ARG BIFROST_COMMIT=310ffd6e4a27231083399c5f206b5ef8265f95e4
 
-# Bifrost v2.7.0 requires Go 1.27.4. Verify the compiler in the final binary;
+# Bifrost v2.8.0 requires Go 1.27.4. Verify the compiler in the final binary;
 # Xray reads that stamped compiler version as part of the image supply chain.
 ARG GO_VERSION=1.27.4
 
-# Upstream v2.7.0 already includes the Go 1.27.4 security release and the
+# Upstream v2.8.0 already includes the Go 1.27.4 security release and the
 # fixes for x/net, brotli, compress, and OpenTelemetry. Keep exact build
 # assertions for those upstream versions and retain downstream pins only where
 # this release still resolves below verified Xray fixes:
@@ -22,23 +22,21 @@ ARG GO_VERSION=1.27.4
 #   Xray XRAY-1162538 flags v5.12.0; fixed in v5.13.0
 #   go-jose/v4 v4.1.6       XRAY-1152119/1152117/1152115/1152118/1152113;
 #                           fixed in v4.1.7, with follow-up fixes in v4.1.9
-#   pion/dtls/v3 v3.1.9     XRAY-1147061/1147051/1147049/1147063/1147062/
-#                           1147064; fixed in v3.1.13 and v3.1.14
-#                           (indirect via pion/webrtc)
+# Upstream now supplies pion/dtls/v3 v3.1.16, above the previous fix floor.
 # Drop a downstream pin once upstream's own go.mod requires that version or newer.
 ARG GO_CRYPTO_VERSION=v0.58.1-0.20261009181718-2f1f834330b2
 ARG GO_NET_VERSION=v0.62.0
 ARG GO_BROTLI_VERSION=v1.2.8
 ARG GO_COMPRESS_VERSION=v1.20.3
 ARG GO_OTEL_SDK_VERSION=v1.47.0
-# Upstream v2.7.0 still pins mcp-go v1.5.0 and replaces it with its own
+# Upstream v2.8.0 still pins mcp-go v1.5.0 and replaces it with its own
 # commit, which includes the bounded request-body fix (mark3labs/mcp-go#1119).
 # Keep the regression check below against that exact upstream replacement.
 ARG GO_MCP_GO_VERSION=v1.5.0
-ARG BIFROST_MCP_GO_REPLACE_VERSION=v0.0.0-20261102181017-b7da3bc145a1
+ARG BIFROST_MCP_GO_REPLACE_VERSION=v0.0.0-20261201222051-03f9d89f8289
 ARG GO_JOSE_VERSION=v4.1.9
 ARG GO_PGX_VERSION=v5.13.0
-ARG GO_DTLS_VERSION=v3.1.14
+ARG GO_DTLS_VERSION=v3.1.16
 
 FROM alpine:3.23.7@sha256:ff7f0c727dd796aa36787bfcd9a64bf35a6ce72a73451b3359fde849b6703d63 AS source
 ARG BIFROST_VERSION
@@ -101,7 +99,6 @@ RUN set -eu; \
       "go.opentelemetry.io/otel/sdk@${GO_OTEL_SDK_VERSION}" \
       "github.com/jackc/pgx/v5@${GO_PGX_VERSION}" \
       "github.com/go-jose/go-jose/v4@${GO_JOSE_VERSION}" \
-      "github.com/pion/dtls/v3@${GO_DTLS_VERSION}" \
       ; \
     for pin in \
       "golang.org/x/crypto=${GO_CRYPTO_VERSION}" \
