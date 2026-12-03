@@ -134,6 +134,8 @@ AGENTMEMORY_AUTO_COMPRESS=false
 AGENTMEMORY_INJECT_CONTEXT=false
 ```
 
+The image defaults to `GRAPH_EXTRACTION_ENABLED=false`, which disables automatic graph writes on session stop. Set `true` to restore structural extraction and LLM relation extraction when an LLM provider is configured. Graph data can grow quickly in this mode. Manual extraction, graph rebuilds, and imports remain available. Existing graph data stays on its volume.
+
 The path is `AgentMemory -> Headroom -> Bifrost/LiteLLM -> AWS Bedrock`. Headroom is an HTTP LLM proxy, not an MCP server, so it does not belong in `cline_mcp_settings.json`. From inside the container, `localhost` refers to the AgentMemory container; use the Headroom Docker service name or a reachable host gateway instead.
 
 ## Existing vector data
@@ -141,6 +143,16 @@ The path is `AgentMemory -> Headroom -> Bifrost/LiteLLM -> AWS Bedrock`. Headroo
 AgentMemory 0.9.30 persists its search vector index as serialized Float32 vectors in the iii state store. The local provider and model above use 384 dimensions. AgentMemory checks persisted vector dimensions at startup and refuses to load mismatched vectors unless `AGENTMEMORY_DROP_STALE_INDEX=true` is explicitly set.
 
 Before changing embedding providers, back up `/data` and export the AgentMemory data. If the existing vector index was written by another provider, start the new image once with `AGENTMEMORY_DROP_STALE_INDEX=true`; this discards only the stale vector index while preserving memories and observations. Re-import the export with the AgentMemory API using `strategy: "replace"` so the imported records are indexed again with the local provider. Confirm the service log reports `Embedding provider: local (384 dims)` and `Loaded persisted vector index` after the re-index completes. Do not mix vectors from different providers or dimensions.
+
+## Downstream patches
+
+`patch-graph-extraction-gate.mjs` restores the session-stop guard in AgentMemory 0.9.34 for [upstream issue #1238](https://github.com/rohitg00/agentmemory/issues/1238).
+
+On the next AgentMemory bump, the patch's version assertion will stop the build. Inspect the new bundles before proceeding.
+
+- If upstream gates structural extraction with `GRAPH_EXTRACTION_ENABLED`, remove the patch, its Dockerfile COPY, RUN and cleanup entries, the bundle smoke assertion, and this patch note. Keep the behavioral checks.
+- If upstream ships a dedicated structural extraction flag, remove the patch and bundle assertion, configure the new flag in the image and compose configuration, and update the behavioral checks.
+- If the issue persists, update the patch's version assertion and revalidate automatic extraction in both modes and manual extraction with the gate off.
 
 ## Validation
 
