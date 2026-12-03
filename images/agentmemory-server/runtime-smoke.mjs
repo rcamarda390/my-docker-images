@@ -16,15 +16,15 @@ if (offline.status !== 0) {
 // 0.9.31 starts Worker Compose as a detached daemon, so the CLI exits 0 once
 // the engine is up. Only a non-zero exit is a startup failure. The entrypoint
 // then holds PID 1 open; unref so this child does not keep Node alive.
-function startServer() {
+function startServer(graphExtractionEnabled) {
   const child = spawn(entrypoint, [], {
     stdio: "inherit",
-    env: process.env,
+    env: { ...process.env, GRAPH_EXTRACTION_ENABLED: graphExtractionEnabled },
   });
   child.unref();
   return child;
 }
-let server = startServer();
+let server = startServer("false");
 
 async function stopServer() {
   const stopped = spawnSync(entrypoint, ["stop"], { stdio: "inherit", env: process.env });
@@ -103,7 +103,7 @@ async function waitForVectors(secret, minimum) {
 
 async function call(path, secret, body) {
   const response = await fetch(`${baseUrl}${path}`, {
-    method: "POST",
+    method: body === undefined ? "GET" : "POST",
     headers: {
       Authorization: `Bearer ${secret}`,
       "Content-Type": "application/json",
@@ -115,6 +115,80 @@ async function call(path, secret, body) {
     throw new Error(`${path} returned ${response.status}: ${responseBody}`);
   }
   return responseBody;
+}
+
+async function graphStats(secret) {
+  return JSON.parse(await call("/agentmemory/graph/stats", secret));
+}
+
+async function startAndStopGraphSession(secret, mode) {
+  const sessionId = `graph-gate-smoke-${mode}-${Date.now()}`;
+  const project = "/tmp/graph-gate-smoke";
+  const session = { sessionId, project, cwd: project };
+  const files = [`${project}/${mode}-one.js`, `${project}/${mode}-two.js`];
+  await call("/agentmemory/session/start", secret, session);
+  await call("/agentmemory/observe", secret, {
+    ...session,
+    hookType: "post_tool_use",
+    timestamp: new Date().toISOString(),
+    data: { tool_name: "Edit", tool_input: { file_path: files[0], filepath: files[1] } },
+  });
+  const observationsPath = `/agentmemory/observations?sessionId=${sessionId}`;
+  const deadline = Date.now() + 15_000;
+  while (Date.now() < deadline) {
+    const { observations } = JSON.parse(await call(observationsPath, secret));
+    const observation = observations.find((item) => item.title && files.every((file) => item.files?.includes(file)));
+    if (observation) {
+      const result = JSON.parse(await call("/agentmemory/session/end", secret, { sessionId }));
+      assert.equal(result.ended, true, "session stop must trigger extraction decision");
+      return observation;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  throw new Error(`no graph-ready observation captured in ${mode} mode`);
+}
+
+async function checkGraphGateDisabled(secret) {
+  const initial = await graphStats(secret);
+  if (!initial.available) {
+    // Some releases leave the index uninitialized until the first explicit migration.
+    await call("/agentmemory/graph/index/migrate", secret, { allowLegacyScan: true });
+    const deadline = Date.now() + 15_000;
+    while (Date.now() < deadline && !(await graphStats(secret)).available) {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    }
+  }
+  const baseline = await graphStats(secret);
+  assert.deepEqual([baseline.totalNodes, baseline.totalEdges], [0, 0], "smoke needs a fresh graph");
+  const observation = await startAndStopGraphSession(secret, "disabled");
+  // Session stop dispatches an asynchronous SDK event. Sample the graph for changes.
+  for (let sample = 0; sample < 20; sample++) {
+    const stats = await graphStats(secret);
+    assert.deepEqual([stats.totalNodes, stats.totalEdges], [0, 0], "disabled session stop must leave graph empty");
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  console.log("GRAPH_EXTRACTION_ENABLED=false: automatic extraction left 0 nodes and 0 edges");
+  const result = JSON.parse(await call("/agentmemory/graph/extract", secret, { observations: [observation] }));
+  assert.equal(result.success, true, "explicit extraction must succeed with the gate disabled");
+  assert.ok(result.nodesAdded > 0 && result.edgesAdded > 0, "explicit extraction must write nodes and edges");
+  const stats = await graphStats(secret);
+  assert.ok(stats.totalNodes > 0 && stats.totalEdges > 0, "explicit extraction must grow the graph index");
+  console.log(`Manual extraction with flag false: nodes=${stats.totalNodes}, edges=${stats.totalEdges}`);
+}
+
+async function checkGraphGateEnabled(secret) {
+  const before = await graphStats(secret);
+  await startAndStopGraphSession(secret, "enabled");
+  const deadline = Date.now() + 15_000;
+  while (Date.now() < deadline) {
+    const stats = await graphStats(secret);
+    if (stats.totalNodes > before.totalNodes && stats.totalEdges > before.totalEdges) {
+      console.log(`GRAPH_EXTRACTION_ENABLED=true: nodes ${before.totalNodes} -> ${stats.totalNodes}, edges ${before.totalEdges} -> ${stats.totalEdges}`);
+      return;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  throw new Error("enabled session stop did not grow the graph");
 }
 
 try {
@@ -147,10 +221,11 @@ try {
   });
   assert.ok(results.includes(marker), "saved memory must be returned by search");
   await waitForVectors(secret, 1);
+  await checkGraphGateDisabled(secret);
   // File stores flush every 2000ms; allow a full interval plus scheduling margin.
   await new Promise((resolve) => setTimeout(resolve, 4_000));
   await stopServer();
-  server = startServer();
+  server = startServer("true");
   await waitForHealth();
   await waitForIndexReady(secret);
   assert.equal((await readFile("/data/.hmac", "utf8")).trim(), secret, "restart must preserve authentication secret");
@@ -162,6 +237,7 @@ try {
   assert.ok(persisted.includes(marker), "saved memory must survive a server restart");
   // The vector checkpoint is saved on an interval; the pending log must restore the vector after restart.
   await waitForVectors(secret, 1);
+  await checkGraphGateEnabled(secret);
   console.log("AgentMemory runtime, health, auth, offline embeddings, and restart persistence smoke OK");
 } finally {
   await stopServer().catch(() => {});

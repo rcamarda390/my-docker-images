@@ -49,7 +49,7 @@ jobs:
       # used by the MCP memory_save and memory_recall tools.
       smoke_command: --runtime-smoke-test
       smoke_network_disabled: true
-      smoke_timeout: 120
+      smoke_timeout: 180
       smoke_healthcheck: true
       smoke_healthcheck_port: 3111
       smoke_healthcheck_path: /agentmemory/livez
