@@ -36,6 +36,8 @@ jobs:
       config: images/pywine/image.yaml
       version_arg: PYTHON_VERSION
       platforms: linux/amd64
+      # Docker 29.4.2 blocks socketcall used by the 32-bit Wine runtime.
+      docker_engine_version: v29.4.3
       smoke_entrypoint: /bin/sh
       smoke_command: /opt/runtime-smoke.sh
       smoke_timeout: 240
