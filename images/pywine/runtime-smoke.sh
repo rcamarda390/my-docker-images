@@ -6,7 +6,13 @@ trap 'rm -rf "$workdir"' EXIT
 cd "$workdir"
 
 printf '%s\n' 'print("pywine-smoke-ok")' > smoke.py
-timeout --kill-after=5s 200s xvfb-run -a sh -eu -c '
+for package in weston xwayland-run xwayland libwinpr3-3 libfreerdp3-3 libfreerdp-server3-3; do
+  if dpkg-query -W -f='${db:Status-Status}\n' "$package" 2>/dev/null | grep -qx installed; then
+    echo "Unexpected runtime package: $package" >&2
+    exit 1
+  fi
+done
+timeout --kill-after=5s 200s wlwine-run sh -eu -c '
   trap "wineserver -k" EXIT
   wine "C:\Python\python.exe" -m PyInstaller --noconfirm --onefile --noupx smoke.py
   test -s dist/smoke.exe

@@ -1,6 +1,6 @@
 name: pywine
 upstream_version: 3.14.10
-revision: 1
+revision: 2
 build_args:
   WINE_BASE: "docker.io/tobix/wine:stable@sha256:3664ecab9bd8132da05d9cc5086a53522fce46cab6b52912128a631a719156ae"
   PIP_VERSION: "26.2.2"
