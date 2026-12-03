@@ -10,15 +10,15 @@
       "sha256": "3d0ae6cdda5e90487cc95cb7318839da9cf9d650e25ca7d76b38373f6b1b93ad",
       "vscode_engine": "^1.83.0",
       "stable": true,
-      "verified_at": "2026-12-01T13:06:00+00:00"
+      "verified_at": "2026-12-03T12:17:00+00:00"
     },
     {
       "id": "anthropic.claude-code",
       "installed_version": "2.1.295",
-      "version": "2.1.333",
+      "version": "2.1.334",
       "target_platform": "linux-x64",
-      "source_url": "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/anthropic/vsextensions/claude-code/2.1.333/vspackage?targetPlatform=linux-x64",
-      "sha256": "8036cd81f8576b2abfb9cd1b4e936a387b1a2cfc581f922f9a802fb4f57cf939",
+      "source_url": "https://marketplace.visualstudio.com/_apis/public/gallery/publishers/anthropic/vsextensions/claude-code/2.1.334/vspackage?targetPlatform=linux-x64",
+      "sha256": "6fbe5ea84d00eedaf6d64c3500c93f28e8cc4760df25437d3bf0ca0adbcb67ef",
       "vscode_engine": "^1.94.0",
       "stable": true,
       "verified_at": "2026-12-01T13:06:00+00:00"
