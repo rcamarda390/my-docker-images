@@ -1,6 +1,6 @@
 # File: images/slim-docker-vsix-upgrades/image.yaml
 name: slim-docker-vsix-upgrades
-upstream_version: 2026.12.03
+upstream_version: 2026.12.04
 revision: 1
 publish:
   ghcr: true
