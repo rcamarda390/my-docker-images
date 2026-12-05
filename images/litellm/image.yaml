@@ -1,5 +1,5 @@
 name: litellm
-upstream_version: 1.112.1
+upstream_version: 1.112.2
 revision: 1
 publish:
   ghcr: true
