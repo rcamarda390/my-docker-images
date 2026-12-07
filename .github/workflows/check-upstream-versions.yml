@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
+  pull-requests: read
 
 jobs:
   check-versions:
@@ -24,9 +24,8 @@ jobs:
 
       - name: Check and update each image
         env:
-          # Same token policy as build-image.yml: a fine-grained PAT is not subject
-          # to the "Allow GitHub Actions to create and approve pull requests" setting.
-          GH_TOKEN: ${{ secrets.REVISION_PR_TOKEN || secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REVISION_PR_TOKEN: ${{ secrets.REVISION_PR_TOKEN }}
           REPO: ${{ github.repository }}
           BASE_BRANCH: ${{ github.ref_name }}
         run: |
@@ -58,6 +57,7 @@ jobs:
             "sooperset-mcp-atlassian|sooperset/mcp-atlassian|v|"
           )
 
+          missing_pr_token=false
           for entry in "${IMAGES[@]}"; do
             IFS='|' read -r image_name upstream_repo tag_strip commit_arg <<< "$entry"
             config="images/${image_name}/image.yaml"
@@ -68,12 +68,17 @@ jobs:
             current_version=$(sed -nE 's/^upstream_version:[[:space:]]*(.*)[[:space:]]*$/\1/p' "$config")
 
             # Releases may share a repository across independent component streams.
-            # Choose the newest stable release whose tag matches this image's prefix.
+            # Choose the highest stable numeric version in this image's release stream.
             # Lookup failures abort the step (set -e); they are never "no update".
             release_data=$(gh api "/repos/${upstream_repo}/releases?per_page=100")
 
             latest_tag=$(jq -r --arg prefix "$tag_strip" \
-              '[.[] | select(.draft == false and .prerelease == false) | select(.tag_name | startswith($prefix))][0].tag_name // empty' \
+              '[.[] | select(.draft == false and .prerelease == false)
+                | .tag_name as $tag | select($tag | startswith($prefix))
+                | ($tag | ltrimstr($prefix)) as $version
+                | select($version | test("^[0-9]+[.][0-9]+[.][0-9]+$"))
+                | {tag: $tag, version: ($version | split(".") | map(tonumber))}
+              ] | max_by(.version).tag // empty' \
               <<< "$release_data")
             if [ -z "$latest_tag" ]; then
               echo "  No stable release with tag prefix '${tag_strip}' in ${upstream_repo}, skipping"
@@ -90,6 +95,16 @@ jobs:
               continue
             fi
 
+            if [[ ! "$current_version" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]; then
+              echo "::error::Unsupported configured version for ${image_name}: ${current_version}"
+              exit 1
+            fi
+            if ! jq -en --arg latest "$latest_version" --arg current "$current_version" \
+              'def parts: split(".") | map(tonumber); ($latest | parts) > ($current | parts)' >/dev/null; then
+              echo "  Configured version is already newer; skipping downgrade"
+              continue
+            fi
+
             branch="chore/update-${image_name}-${latest_version}"
 
             # Skip only when a PR for this branch is open. A branch with no open PR
@@ -98,6 +113,12 @@ jobs:
               --json number --jq '.[0].number // empty')
             if [ -n "$open_pr" ]; then
               echo "  PR #${open_pr} already open for ${branch} — skipping"
+              continue
+            fi
+
+            if [ -z "$REVISION_PR_TOKEN" ]; then
+              echo "::error::${image_name} has an update, but REVISION_PR_TOKEN is missing. Configure the repository's PR token before publishing update branches."
+              missing_pr_token=true
               continue
             fi
 
@@ -158,9 +179,9 @@ jobs:
               printf '\n> After review, trigger the build workflow to publish the updated image.\n'
             } > /tmp/pr_body.md
 
-            # No fallback: a failed PR fails the step, so the branch is never left
-            # behind without a PR.
-            gh pr create \
+            # The default Actions token may be blocked by repository policy.
+            # If PR creation fails, the next run can reuse the pushed branch.
+            GH_TOKEN="$REVISION_PR_TOKEN" gh pr create \
               --repo "$REPO" \
               --base "$BASE_BRANCH" \
               --head "$branch" \
@@ -171,3 +192,5 @@ jobs:
             git checkout "$BASE_BRANCH"
             git checkout -- .
           done
+
+          [ "$missing_pr_token" = false ]
