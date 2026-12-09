@@ -10431,12 +10431,10 @@
     {
       "id": "bifrost-mcp-wolfi-xray-20261209",
       "image": "bifrost-mcp-wolfi",
-      "tag": null,
-      "digest": null,
-      "contextual_registry_tag": "2.9.0-wolfi-v1",
-      "contextual_registry_digest": "sha256:a78fe902bf1dc97334feb181759931709513f25058d51ef0616d46a153212c0f",
+      "tag": "2.9.0-wolfi-v1",
+      "digest": "sha256:a78fe902bf1dc97334feb181759931709513f25058d51ef0616d46a153212c0f",
       "finding_count": 1,
-      "source": "User Xray screenshot in Bifrost 2.9.0 release thread. Scanned tag, digest and layer omitted. Registry artifact independently inspected.",
+      "source": "User Xray scan and Artifactory manifest checksum screenshots confirm the scanned tag and digest. The scan shows one finding and zero policy violations.",
       "observations": [
         {
           "cve": "CVE-2026-119566",
@@ -16745,15 +16743,15 @@
             "images/bifrost-mcp/SECURITY-20261209.md"
           ],
           "scan_status": "pending",
-          "scan_tag": null,
-          "scan_digest": null,
+          "scan_tag": "2.9.0-wolfi-v1",
+          "scan_digest": "sha256:a78fe902bf1dc97334feb181759931709513f25058d51ef0616d46a153212c0f",
           "scan_url": null,
           "latest_report_id": "bifrost-mcp-wolfi-xray-20261209",
           "scan_result": "reported",
           "remediation_tag": null
         }
       },
-      "remaining": "The published 2.9.0-wolfi-v1 binary contains only common/model and common/expfmt from this module and omits Prometheus server remote_write and its Azure AD and Google IAM transports. Version 0.69.0 already contains the common client fix. Request scanner reconciliation after matching the scanned digest to the independently inspected registry digest. Sibling published digests remain unverified."
+      "remaining": "The published 2.9.0-wolfi-v1 binary contains only common/model and common/expfmt from this module and omits Prometheus server remote_write and its Azure AD and Google IAM transports. Version 0.69.0 already contains the common client fix. Request scanner reconciliation for the confirmed manifest digest. Sibling published digests remain unverified."
     },
     {
       "cve": "XRAY-1152119",
