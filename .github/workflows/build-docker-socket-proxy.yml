@@ -5,6 +5,7 @@ on:
   pull_request:
     paths:
       - "images/docker-socket-proxy/**"
+      - ".github/workflows/build-docker-socket-proxy.yml"
 
 # Serialize publications so two dispatches cannot calculate the same next tag.
 concurrency:

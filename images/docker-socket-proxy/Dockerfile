@@ -1,8 +1,8 @@
 # syntax=docker/dockerfile:1.7
 
 ARG DOCKER_SOCKET_PROXY_VERSION=0.6.0
-ARG HAPROXY_VERSION=3.5-dev6
-ARG HAPROXY_DIGEST=sha256:447fc45c1e65f9b67d7333c97aa72de64bc892831281e0a4cc2770b46e8016d7
+ARG HAPROXY_VERSION=3.5.0
+ARG HAPROXY_DIGEST=sha256:f6816297ee38f3ec7736ca1cfa848b3244efe58b30b997b4b0d9eff73329456a
 
 FROM haproxy:${HAPROXY_VERSION}-alpine@${HAPROXY_DIGEST}
 
@@ -12,8 +12,8 @@ ARG HAPROXY_DIGEST
 
 USER root
 
-# Xray reported libssl3/libcrypto3 3.5.7-r0. Alpine v3.24 now provides the
-# fixed 3.5.8-r0 packages. HAProxy 3.5-dev6 includes the upstream fix for
+# Xray reported libssl3/libcrypto3 3.5.7-r0. The current Alpine packages provide
+# the fixed 3.5.8-r0 versions. Stable HAProxy 3.5.0 retains the upstream fix for
 # CVE-2026-90678, which affects 3.5-dev1 through 3.5-dev5.
 RUN set -eux; \
     apk add --no-cache --upgrade \
