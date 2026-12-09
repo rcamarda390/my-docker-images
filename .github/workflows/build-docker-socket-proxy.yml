@@ -37,11 +37,6 @@ jobs:
       smoke_healthcheck: true
       smoke_healthcheck_port: 2375
       smoke_healthcheck_path: /version
-      # The shared health probe publishes only an IPv4 loopback port. Exercise
-      # the image's supported IPv4 bind mode while keeping the runtime default
-      # dual-stack behavior unchanged.
-      smoke_env: >-
-        -e DISABLE_IPV6=1
       smoke_volumes: >-
         -v /var/run/docker.sock:/var/run/docker.sock:ro
       scan: true
