@@ -6,6 +6,14 @@ Current release metadata: [image.wolfi.yaml](../../images/bifrost-mcp/image.wolf
 
 The notes below describe earlier dependency and base-image maintenance. Inspect the current Dockerfile and manifest before applying them to a newer release.
 
+## Upgrade to 2.9.0
+
+The Wolfi image pins upstream `transports/v2.9.0` and retains the Go dependency fixes and MCP request-body regression check from 2.8.0.
+
+Virtual keys now default to inference and related continuation routes for built-in provider passthrough. If clients use passthrough management endpoints, review the provider's route policy before upgrading. For cookie-authenticated dashboard or per-user MCP OAuth flows behind a reverse proxy, preserve the original Host or configure the exact dashboard origin. Back up persistent data before applying the database migrations. In Worklab, verify Cline streaming and tool calls through Headroom, Atlassian MCP discovery, and the local GovCloud pricing catalog after restart.
+
+Upstream: [Bifrost HTTP v2.9.0 release](https://github.com/maximhq/bifrost/releases/tag/transports/v2.9.0).
+
 ## Upgrade to 2.6.0
 
 The Wolfi image builds upstream `transports/v2.6.0` at commit

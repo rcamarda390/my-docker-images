@@ -1,8 +1,8 @@
 name: bifrost-mcp
-upstream_version: 2.8.0
+upstream_version: 2.9.0
 revision: 1
 build_args:
-  BIFROST_COMMIT: 310ffd6e4a27231083399c5f206b5ef8265f95e4
+  BIFROST_COMMIT: 0b3f2a6bef7a6fe52f31fd7a7bde524d96a9492e
 publish:
   ghcr: true
   dockerhub: true
