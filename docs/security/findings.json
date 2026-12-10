@@ -93,6 +93,568 @@
   ],
   "reports": [
     {
+      "id": "gitlab-mcp-server-wolfi-xray-20261210",
+      "image": "gitlab-mcp-server-wolfi",
+      "tag": "3.8.0-wolfi-v1",
+      "digest": "sha256:8d9d1a16bf96b7fec4f881afed805af80516ec7057b26dd3c4798bbcae49caef",
+      "finding_count": 29,
+      "source": "User-supplied Xray CSV. All rows reference layer sha256:7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b, present in the Docker Hub linux/amd64 manifest.",
+      "source_sha256": "a7d1c45d0b06a505f30275170c384417ac06f1fc52750804b06dc922f90b882f",
+      "observations": [
+        {
+          "cve": "CVE-2026-84243",
+          "xray_id": "XRAY-1160996",
+          "component": "wolfi:ld-linux-2.44",
+          "severity": "High",
+          "cvss": 7,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "cwe": [
+            "CWE-22"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:ld-linux-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:ld-linux-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:ld-linux-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-84243",
+          "xray_id": "XRAY-1160996",
+          "component": "wolfi:glibc-2.44",
+          "severity": "High",
+          "cvss": 7,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "cwe": [
+            "CWE-22"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": "< 2.44-r16",
+          "fix_version": "2.44-r16",
+          "source_component_id": "alpine://wolfi:glibc-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:glibc-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:glibc-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-84243",
+          "xray_id": "XRAY-1160996",
+          "component": "wolfi:glibc-2.44-locale-posix",
+          "severity": "High",
+          "cvss": 7,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "cwe": [
+            "CWE-22"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "source_id": "alpine://wolfi:glibc-2.44-locale-posix",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-84243",
+          "xray_id": "XRAY-1160996",
+          "component": "wolfi:libcrypt1-2.44",
+          "severity": "High",
+          "cvss": 7,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "cwe": [
+            "CWE-22"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:libcrypt1-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:libcrypt1-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:libcrypt1-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-85091",
+          "xray_id": "XRAY-1076681",
+          "component": "wolfi:zlib",
+          "severity": "High",
+          "cvss": 7.4,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H",
+          "cwe": [
+            "CWE-787"
+          ],
+          "installed_version": "1.3.2-r5",
+          "infected_range": "< 1.3.2.1_rc20260601-r0",
+          "fix_version": "1.3.2.1_rc20260601-r0",
+          "source_component_id": "alpine://wolfi:zlib:1.3.2-r5",
+          "source_id": "alpine://wolfi:zlib",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:zlib:1.3.2-r5",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-115819",
+          "xray_id": "XRAY-1179884",
+          "component": "wolfi:glibc-2.44",
+          "severity": "Medium",
+          "cvss": 4.8,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "cwe": [
+            "CWE-193"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": "< 2.44-r25",
+          "fix_version": "2.44-r25",
+          "source_component_id": "alpine://wolfi:glibc-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:glibc-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:glibc-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-115819",
+          "xray_id": "XRAY-1179884",
+          "component": "wolfi:ld-linux-2.44",
+          "severity": "Medium",
+          "cvss": 4.8,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "cwe": [
+            "CWE-193"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:ld-linux-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:ld-linux-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:ld-linux-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-115819",
+          "xray_id": "XRAY-1179884",
+          "component": "wolfi:glibc-2.44-locale-posix",
+          "severity": "Medium",
+          "cvss": 4.8,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "cwe": [
+            "CWE-193"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "source_id": "alpine://wolfi:glibc-2.44-locale-posix",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-115819",
+          "xray_id": "XRAY-1179884",
+          "component": "wolfi:libcrypt1-2.44",
+          "severity": "Medium",
+          "cvss": 4.8,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "cwe": [
+            "CWE-193"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:libcrypt1-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:libcrypt1-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:libcrypt1-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-86805",
+          "xray_id": "XRAY-1102315",
+          "component": "wolfi:libcrypt1-2.44",
+          "severity": "Medium",
+          "cvss": 6.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:L",
+          "cwe": [
+            "CWE-367"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:libcrypt1-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:libcrypt1-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:libcrypt1-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-86805",
+          "xray_id": "XRAY-1102315",
+          "component": "wolfi:ld-linux-2.44",
+          "severity": "Medium",
+          "cvss": 6.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:L",
+          "cwe": [
+            "CWE-367"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:ld-linux-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:ld-linux-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:ld-linux-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-86805",
+          "xray_id": "XRAY-1102315",
+          "component": "wolfi:glibc-2.44",
+          "severity": "Medium",
+          "cvss": 6.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:L",
+          "cwe": [
+            "CWE-367"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": "< 2.44-r8",
+          "fix_version": "2.44-r8",
+          "source_component_id": "alpine://wolfi:glibc-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:glibc-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:glibc-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-86805",
+          "xray_id": "XRAY-1102315",
+          "component": "wolfi:glibc-2.44-locale-posix",
+          "severity": "Medium",
+          "cvss": 6.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:L",
+          "cwe": [
+            "CWE-367"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "source_id": "alpine://wolfi:glibc-2.44-locale-posix",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-89092",
+          "xray_id": "XRAY-1102314",
+          "component": "wolfi:libcrypt1-2.44",
+          "severity": "Medium",
+          "cvss": 4.2,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "cwe": [
+            "CWE-789"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:libcrypt1-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:libcrypt1-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:libcrypt1-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-89092",
+          "xray_id": "XRAY-1102314",
+          "component": "wolfi:glibc-2.44",
+          "severity": "Medium",
+          "cvss": 4.2,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "cwe": [
+            "CWE-789"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": "< 2.44-r8",
+          "fix_version": "2.44-r8",
+          "source_component_id": "alpine://wolfi:glibc-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:glibc-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:glibc-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-89092",
+          "xray_id": "XRAY-1102314",
+          "component": "wolfi:glibc-2.44-locale-posix",
+          "severity": "Medium",
+          "cvss": 4.2,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "cwe": [
+            "CWE-789"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "source_id": "alpine://wolfi:glibc-2.44-locale-posix",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-89092",
+          "xray_id": "XRAY-1102314",
+          "component": "wolfi:ld-linux-2.44",
+          "severity": "Medium",
+          "cvss": 4.2,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "cwe": [
+            "CWE-789"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:ld-linux-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:ld-linux-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:ld-linux-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-8674",
+          "xray_id": "XRAY-1102306",
+          "component": "wolfi:libcrypt1-2.44",
+          "severity": "Medium",
+          "cvss": 5.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "cwe": [
+            "CWE-617"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:libcrypt1-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:libcrypt1-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:libcrypt1-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-8674",
+          "xray_id": "XRAY-1102306",
+          "component": "wolfi:glibc-2.44",
+          "severity": "Medium",
+          "cvss": 5.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "cwe": [
+            "CWE-617"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": "< 2.44-r8",
+          "fix_version": "2.44-r8",
+          "source_component_id": "alpine://wolfi:glibc-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:glibc-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:glibc-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-8674",
+          "xray_id": "XRAY-1102306",
+          "component": "wolfi:glibc-2.44-locale-posix",
+          "severity": "Medium",
+          "cvss": 5.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "cwe": [
+            "CWE-617"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "source_id": "alpine://wolfi:glibc-2.44-locale-posix",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-8674",
+          "xray_id": "XRAY-1102306",
+          "component": "wolfi:ld-linux-2.44",
+          "severity": "Medium",
+          "cvss": 5.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "cwe": [
+            "CWE-617"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:ld-linux-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:ld-linux-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:ld-linux-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-100290",
+          "xray_id": "XRAY-1179885",
+          "component": "wolfi:libcrypt1-2.44",
+          "severity": "Low",
+          "cvss": 3.7,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+          "cwe": [
+            "CWE-415"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:libcrypt1-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:libcrypt1-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:libcrypt1-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-100290",
+          "xray_id": "XRAY-1179885",
+          "component": "wolfi:glibc-2.44",
+          "severity": "Low",
+          "cvss": 3.7,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+          "cwe": [
+            "CWE-415"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": "< 2.44-r25",
+          "fix_version": "2.44-r25",
+          "source_component_id": "alpine://wolfi:glibc-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:glibc-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:glibc-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-100290",
+          "xray_id": "XRAY-1179885",
+          "component": "wolfi:glibc-2.44-locale-posix",
+          "severity": "Low",
+          "cvss": 3.7,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+          "cwe": [
+            "CWE-415"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "source_id": "alpine://wolfi:glibc-2.44-locale-posix",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-100290",
+          "xray_id": "XRAY-1179885",
+          "component": "wolfi:ld-linux-2.44",
+          "severity": "Low",
+          "cvss": 3.7,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+          "cwe": [
+            "CWE-415"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:ld-linux-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:ld-linux-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:ld-linux-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-95818",
+          "xray_id": "XRAY-1102316",
+          "component": "wolfi:ld-linux-2.44",
+          "severity": "Low",
+          "cvss": 3.6,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+          "cwe": [
+            "CWE-121"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:ld-linux-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:ld-linux-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:ld-linux-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-95818",
+          "xray_id": "XRAY-1102316",
+          "component": "wolfi:glibc-2.44-locale-posix",
+          "severity": "Low",
+          "cvss": 3.6,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+          "cwe": [
+            "CWE-121"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "source_id": "alpine://wolfi:glibc-2.44-locale-posix",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-95818",
+          "xray_id": "XRAY-1102316",
+          "component": "wolfi:glibc-2.44",
+          "severity": "Low",
+          "cvss": 3.6,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+          "cwe": [
+            "CWE-121"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": "< 2.44-r8",
+          "fix_version": "2.44-r8",
+          "source_component_id": "alpine://wolfi:glibc-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:glibc-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:glibc-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-95818",
+          "xray_id": "XRAY-1102316",
+          "component": "wolfi:libcrypt1-2.44",
+          "severity": "Low",
+          "cvss": 3.6,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+          "cwe": [
+            "CWE-121"
+          ],
+          "installed_version": "2.44-r6",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "alpine://wolfi:libcrypt1-2.44:2.44-r6",
+          "source_id": "alpine://wolfi:libcrypt1-2.44",
+          "component_physical_path": "sha256__7f42b6c7c842cf085653b8c78d7ae7a184b4787c11efcbe028347d82e8b0f68b.tar.gz/wolfi:libcrypt1-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        }
+      ]
+    },
+    {
       "id": "pywine-xray-20261203-v2",
       "image": "pywine",
       "tag": "3.14.10-v2",
@@ -11944,6 +12506,23 @@
       },
       "tracker_url": "https://security-tracker.debian.org/tracker/CVE-2026-85091",
       "images": {
+        "gitlab-mcp-server-wolfi": {
+          "treatment": "package-floor",
+          "fixed_version": "1.3.2.1_rc20260601-r0",
+          "packages": [
+            "wolfi:zlib"
+          ],
+          "evidence": [
+            "images/gitlab-mcp-server/Dockerfile.wolfi",
+            "images/gitlab-mcp-server/SECURITY-20261210.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": "3.8.0-wolfi-v1",
+          "scan_digest": "sha256:8d9d1a16bf96b7fec4f881afed805af80516ec7057b26dd3c4798bbcae49caef",
+          "latest_report_id": "gitlab-mcp-server-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remaining": "Run the candidate workflow and rescan the exact published remediation digest."
+        },
         "agentmemory-mcp": {
           "treatment": "downstream-fixed",
           "evidence": [
@@ -12549,6 +13128,26 @@
       },
       "tracker_url": "https://security-tracker.debian.org/tracker/CVE-2026-86805",
       "images": {
+        "gitlab-mcp-server-wolfi": {
+          "treatment": "package-floor",
+          "fixed_version": "2.44-r25",
+          "packages": [
+            "wolfi:libcrypt1-2.44",
+            "wolfi:ld-linux-2.44",
+            "wolfi:glibc-2.44",
+            "wolfi:glibc-2.44-locale-posix"
+          ],
+          "evidence": [
+            "images/gitlab-mcp-server/Dockerfile.wolfi",
+            "images/gitlab-mcp-server/SECURITY-20261210.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": "3.8.0-wolfi-v1",
+          "scan_digest": "sha256:8d9d1a16bf96b7fec4f881afed805af80516ec7057b26dd3c4798bbcae49caef",
+          "latest_report_id": "gitlab-mcp-server-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remaining": "Run the candidate workflow and rescan the exact published remediation digest."
+        },
         "agentmemory-mcp": {
           "treatment": "downstream-fixed",
           "evidence": [
@@ -13405,6 +14004,26 @@
       },
       "tracker_url": "https://security-tracker.debian.org/tracker/CVE-2026-8674",
       "images": {
+        "gitlab-mcp-server-wolfi": {
+          "treatment": "package-floor",
+          "fixed_version": "2.44-r25",
+          "packages": [
+            "wolfi:libcrypt1-2.44",
+            "wolfi:glibc-2.44",
+            "wolfi:glibc-2.44-locale-posix",
+            "wolfi:ld-linux-2.44"
+          ],
+          "evidence": [
+            "images/gitlab-mcp-server/Dockerfile.wolfi",
+            "images/gitlab-mcp-server/SECURITY-20261210.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": "3.8.0-wolfi-v1",
+          "scan_digest": "sha256:8d9d1a16bf96b7fec4f881afed805af80516ec7057b26dd3c4798bbcae49caef",
+          "latest_report_id": "gitlab-mcp-server-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remaining": "Run the candidate workflow and rescan the exact published remediation digest."
+        },
         "agentmemory-mcp": {
           "treatment": "downstream-fixed",
           "evidence": [
@@ -14019,6 +14638,26 @@
       },
       "tracker_url": "https://security-tracker.debian.org/tracker/CVE-2026-89092",
       "images": {
+        "gitlab-mcp-server-wolfi": {
+          "treatment": "package-floor",
+          "fixed_version": "2.44-r25",
+          "packages": [
+            "wolfi:libcrypt1-2.44",
+            "wolfi:glibc-2.44",
+            "wolfi:glibc-2.44-locale-posix",
+            "wolfi:ld-linux-2.44"
+          ],
+          "evidence": [
+            "images/gitlab-mcp-server/Dockerfile.wolfi",
+            "images/gitlab-mcp-server/SECURITY-20261210.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": "3.8.0-wolfi-v1",
+          "scan_digest": "sha256:8d9d1a16bf96b7fec4f881afed805af80516ec7057b26dd3c4798bbcae49caef",
+          "latest_report_id": "gitlab-mcp-server-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remaining": "Run the candidate workflow and rescan the exact published remediation digest."
+        },
         "agentmemory-mcp": {
           "treatment": "applicability-only",
           "evidence": [
@@ -14442,6 +15081,26 @@
       },
       "tracker_url": "https://security-tracker.debian.org/tracker/CVE-2026-95818",
       "images": {
+        "gitlab-mcp-server-wolfi": {
+          "treatment": "package-floor",
+          "fixed_version": "2.44-r25",
+          "packages": [
+            "wolfi:ld-linux-2.44",
+            "wolfi:glibc-2.44-locale-posix",
+            "wolfi:glibc-2.44",
+            "wolfi:libcrypt1-2.44"
+          ],
+          "evidence": [
+            "images/gitlab-mcp-server/Dockerfile.wolfi",
+            "images/gitlab-mcp-server/SECURITY-20261210.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": "3.8.0-wolfi-v1",
+          "scan_digest": "sha256:8d9d1a16bf96b7fec4f881afed805af80516ec7057b26dd3c4798bbcae49caef",
+          "latest_report_id": "gitlab-mcp-server-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remaining": "Run the candidate workflow and rescan the exact published remediation digest."
+        },
         "agentmemory-mcp": {
           "treatment": "downstream-fixed",
           "evidence": [
@@ -18764,6 +19423,26 @@
       "official_fixed_version": "2.44-r16",
       "patch_sha256": null,
       "images": {
+        "gitlab-mcp-server-wolfi": {
+          "treatment": "package-floor",
+          "fixed_version": "2.44-r25",
+          "packages": [
+            "wolfi:ld-linux-2.44",
+            "wolfi:glibc-2.44",
+            "wolfi:glibc-2.44-locale-posix",
+            "wolfi:libcrypt1-2.44"
+          ],
+          "evidence": [
+            "images/gitlab-mcp-server/Dockerfile.wolfi",
+            "images/gitlab-mcp-server/SECURITY-20261210.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": "3.8.0-wolfi-v1",
+          "scan_digest": "sha256:8d9d1a16bf96b7fec4f881afed805af80516ec7057b26dd3c4798bbcae49caef",
+          "latest_report_id": "gitlab-mcp-server-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remaining": "Run the candidate workflow and rescan the exact published remediation digest."
+        },
         "headroom-mcp-wolfi": {
           "treatment": "package-floor",
           "fixed_version": "2.44-r25",
@@ -19595,6 +20274,26 @@
       "official_fixed_version": "2.44-r25",
       "patch_sha256": null,
       "images": {
+        "gitlab-mcp-server-wolfi": {
+          "treatment": "package-floor",
+          "fixed_version": "2.44-r25",
+          "packages": [
+            "wolfi:glibc-2.44",
+            "wolfi:ld-linux-2.44",
+            "wolfi:glibc-2.44-locale-posix",
+            "wolfi:libcrypt1-2.44"
+          ],
+          "evidence": [
+            "images/gitlab-mcp-server/Dockerfile.wolfi",
+            "images/gitlab-mcp-server/SECURITY-20261210.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": "3.8.0-wolfi-v1",
+          "scan_digest": "sha256:8d9d1a16bf96b7fec4f881afed805af80516ec7057b26dd3c4798bbcae49caef",
+          "latest_report_id": "gitlab-mcp-server-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remaining": "Run the candidate workflow and rescan the exact published remediation digest."
+        },
         "headroom-mcp-wolfi": {
           "treatment": "package-floor",
           "fixed_version": "2.44-r25",
@@ -19640,6 +20339,26 @@
       "official_fixed_version": "2.44-r25",
       "patch_sha256": null,
       "images": {
+        "gitlab-mcp-server-wolfi": {
+          "treatment": "package-floor",
+          "fixed_version": "2.44-r25",
+          "packages": [
+            "wolfi:libcrypt1-2.44",
+            "wolfi:glibc-2.44",
+            "wolfi:glibc-2.44-locale-posix",
+            "wolfi:ld-linux-2.44"
+          ],
+          "evidence": [
+            "images/gitlab-mcp-server/Dockerfile.wolfi",
+            "images/gitlab-mcp-server/SECURITY-20261210.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": "3.8.0-wolfi-v1",
+          "scan_digest": "sha256:8d9d1a16bf96b7fec4f881afed805af80516ec7057b26dd3c4798bbcae49caef",
+          "latest_report_id": "gitlab-mcp-server-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remaining": "Run the candidate workflow and rescan the exact published remediation digest."
+        },
         "headroom-mcp-wolfi": {
           "treatment": "package-floor",
           "fixed_version": "2.44-r25",
