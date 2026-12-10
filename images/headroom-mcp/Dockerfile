@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
-ARG HEADROOM_VERSION=0.42.0
-ARG HEADROOM_COMMIT=17d38e5699b7d7c69ac6addcd762f39e42dd7f00
+ARG HEADROOM_VERSION=0.46.0
+ARG HEADROOM_COMMIT=af9f752c802aa9f249aa5be89e10f3f6bccb5623
 # BASELINE=true builds the first image of a new upstream release: stock
 # upstream + functionality additions (Bedrock/Cline patch, LiteLLM pin) + the
 # package removals in removals.yaml, with every CVE carry omitted, so the scan
