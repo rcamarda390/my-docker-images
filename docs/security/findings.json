@@ -10454,6 +10454,740 @@
           "applicability": null
         }
       ]
+    },
+    {
+      "id": "headroom-mcp-wolfi-xray-20261210",
+      "image": "headroom-mcp-wolfi",
+      "tag": "0.46.0-wolfi-v1",
+      "digest": "sha256:22490ced9fba2879f178e54b85d6f047f2211b01169ce378afdb3cda247f1b9c",
+      "finding_count": 38,
+      "source": "User-supplied Xray CSV. Its package layer matches the Docker Hub linux/amd64 manifest.",
+      "source_sha256": "b7d87dd13c2409d68441d7696281f229a9f00e893b2cbf1e69f5da201fa821e5",
+      "observations": [
+        {
+          "cve": "CVE-2026-91403",
+          "xray_id": "XRAY-1151793",
+          "component": "wolfi:ca-certificates-bundle",
+          "severity": "Critical",
+          "cvss": 9.1,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+          "cwe": [
+            "CWE-327"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:ca-certificates-bundle:20260611-r1",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:ca-certificates-bundle:20260611-r1",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": null,
+          "xray_id": "XRAY-1170984",
+          "component": "anyio",
+          "severity": "High",
+          "cvss": 7.5,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "cwe": [
+            "CWE-78"
+          ],
+          "installed_version": "anyio",
+          "infected_range": "4.5.0 ≤ Version ≤ 4.16.0",
+          "fix_version": null,
+          "source_component_id": "anyio",
+          "source_id": "pypi://anyio:4.14.2",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/opt/venv/lib/python3.13/site-packages/anyio-4.14.2.dist-info/anyio:4.14.2",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": null,
+          "xray_id": "XRAY-1167703",
+          "component": "fastapi",
+          "severity": "High",
+          "cvss": 7.5,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "cwe": [
+            "CWE-407",
+            "CWE-400"
+          ],
+          "installed_version": "fastapi",
+          "infected_range": "0.123.2 ≤ Version < 0.163.2",
+          "fix_version": "0.163.2",
+          "source_component_id": "fastapi",
+          "source_id": "pypi://fastapi:0.136.3",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/opt/venv/lib/python3.13/site-packages/fastapi-0.136.3.dist-info/fastapi:0.136.3",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-84243",
+          "xray_id": "XRAY-1160996",
+          "component": "wolfi:ld-linux-2.44",
+          "severity": "High",
+          "cvss": 7,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "cwe": [
+            "CWE-22"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:ld-linux-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:ld-linux-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-84243",
+          "xray_id": "XRAY-1160996",
+          "component": "wolfi:glibc-2.44",
+          "severity": "High",
+          "cvss": 7,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "cwe": [
+            "CWE-22"
+          ],
+          "installed_version": "glibc-2.44",
+          "infected_range": "< 2.44-r16",
+          "fix_version": "2.44-r16",
+          "source_component_id": "wolfi:glibc-2.44",
+          "source_id": "alpine://wolfi:glibc-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:glibc-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-84243",
+          "xray_id": "XRAY-1160996",
+          "component": "wolfi:glibc-2.44-locale-posix",
+          "severity": "High",
+          "cvss": 7,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "cwe": [
+            "CWE-22"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-84243",
+          "xray_id": "XRAY-1160996",
+          "component": "wolfi:libcrypt1-2.44",
+          "severity": "High",
+          "cvss": 7,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+          "cwe": [
+            "CWE-22"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:libcrypt1-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:libcrypt1-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-85091",
+          "xray_id": "XRAY-1076681",
+          "component": "wolfi:zlib",
+          "severity": "High",
+          "cvss": 7.4,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:H",
+          "cwe": [
+            "CWE-787"
+          ],
+          "installed_version": "zlib",
+          "infected_range": "< 1.3.2.1_rc20260601-r0",
+          "fix_version": "1.3.2.1_rc20260601-r0",
+          "source_component_id": "wolfi:zlib",
+          "source_id": "alpine://wolfi:zlib:1.3.2-r5",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:zlib:1.3.2-r5",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-115819",
+          "xray_id": "XRAY-1179884",
+          "component": "wolfi:libcrypt1-2.44",
+          "severity": "Medium",
+          "cvss": 4.8,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "cwe": [
+            "CWE-193"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:libcrypt1-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:libcrypt1-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-115819",
+          "xray_id": "XRAY-1179884",
+          "component": "wolfi:glibc-2.44-locale-posix",
+          "severity": "Medium",
+          "cvss": 4.8,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "cwe": [
+            "CWE-193"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-115819",
+          "xray_id": "XRAY-1179884",
+          "component": "wolfi:glibc-2.44",
+          "severity": "Medium",
+          "cvss": 4.8,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "cwe": [
+            "CWE-193"
+          ],
+          "installed_version": "glibc-2.44",
+          "infected_range": "< 2.44-r25",
+          "fix_version": "2.44-r25",
+          "source_component_id": "wolfi:glibc-2.44",
+          "source_id": "alpine://wolfi:glibc-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:glibc-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-115819",
+          "xray_id": "XRAY-1179884",
+          "component": "wolfi:ld-linux-2.44",
+          "severity": "Medium",
+          "cvss": 4.8,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "cwe": [
+            "CWE-193"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:ld-linux-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:ld-linux-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-133424",
+          "xray_id": "XRAY-1151256",
+          "component": "pydantic",
+          "severity": "Medium",
+          "cvss": null,
+          "cvss_version": null,
+          "cvss_vector": null,
+          "cwe": [
+            "CWE-20"
+          ],
+          "installed_version": "pydantic",
+          "infected_range": "2.0 ≤ Version < 2.14.2",
+          "fix_version": "2.14.2",
+          "source_component_id": "pydantic",
+          "source_id": "pypi://pydantic:2.12.5",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/opt/venv/lib/python3.13/site-packages/pydantic-2.12.5.dist-info/pydantic:2.12.5",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-133426",
+          "xray_id": "XRAY-1151241",
+          "component": "pydantic",
+          "severity": "Medium",
+          "cvss": null,
+          "cvss_version": null,
+          "cvss_vector": null,
+          "cwe": [
+            "CWE-400"
+          ],
+          "installed_version": "pydantic",
+          "infected_range": "2.10.0 ≤ Version < 2.14.0",
+          "fix_version": "2.14.0",
+          "source_component_id": "pydantic",
+          "source_id": "pypi://pydantic:2.12.5",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/opt/venv/lib/python3.13/site-packages/pydantic-2.12.5.dist-info/pydantic:2.12.5",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-133428",
+          "xray_id": "XRAY-1151240",
+          "component": "pydantic",
+          "severity": "Medium",
+          "cvss": null,
+          "cvss_version": null,
+          "cvss_vector": null,
+          "cwe": [
+            "CWE-407"
+          ],
+          "installed_version": "pydantic",
+          "infected_range": "2.0.0 ≤ Version < 2.14.0",
+          "fix_version": "2.14.0",
+          "source_component_id": "pydantic",
+          "source_id": "pypi://pydantic:2.12.5",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/opt/venv/lib/python3.13/site-packages/pydantic-2.12.5.dist-info/pydantic:2.12.5",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-111943",
+          "xray_id": "XRAY-1141022",
+          "component": "wolfi:ca-certificates-bundle",
+          "severity": "Medium",
+          "cvss": 6.8,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+          "cwe": [
+            "CWE-299"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:ca-certificates-bundle:20260611-r1",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:ca-certificates-bundle:20260611-r1",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-86805",
+          "xray_id": "XRAY-1102315",
+          "component": "wolfi:ld-linux-2.44",
+          "severity": "Medium",
+          "cvss": 6.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:L",
+          "cwe": [
+            "CWE-367"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:ld-linux-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:ld-linux-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-86805",
+          "xray_id": "XRAY-1102315",
+          "component": "wolfi:glibc-2.44-locale-posix",
+          "severity": "Medium",
+          "cvss": 6.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:L",
+          "cwe": [
+            "CWE-367"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-86805",
+          "xray_id": "XRAY-1102315",
+          "component": "wolfi:glibc-2.44",
+          "severity": "Medium",
+          "cvss": 6.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:L",
+          "cwe": [
+            "CWE-367"
+          ],
+          "installed_version": "glibc-2.44",
+          "infected_range": "< 2.44-r8",
+          "fix_version": "2.44-r8",
+          "source_component_id": "wolfi:glibc-2.44",
+          "source_id": "alpine://wolfi:glibc-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:glibc-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-86805",
+          "xray_id": "XRAY-1102315",
+          "component": "wolfi:libcrypt1-2.44",
+          "severity": "Medium",
+          "cvss": 6.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:L",
+          "cwe": [
+            "CWE-367"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:libcrypt1-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:libcrypt1-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-89092",
+          "xray_id": "XRAY-1102314",
+          "component": "wolfi:glibc-2.44",
+          "severity": "Medium",
+          "cvss": 4.2,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "cwe": [
+            "CWE-789"
+          ],
+          "installed_version": "glibc-2.44",
+          "infected_range": "< 2.44-r8",
+          "fix_version": "2.44-r8",
+          "source_component_id": "wolfi:glibc-2.44",
+          "source_id": "alpine://wolfi:glibc-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:glibc-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-89092",
+          "xray_id": "XRAY-1102314",
+          "component": "wolfi:ld-linux-2.44",
+          "severity": "Medium",
+          "cvss": 4.2,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "cwe": [
+            "CWE-789"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:ld-linux-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:ld-linux-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-89092",
+          "xray_id": "XRAY-1102314",
+          "component": "wolfi:libcrypt1-2.44",
+          "severity": "Medium",
+          "cvss": 4.2,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "cwe": [
+            "CWE-789"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:libcrypt1-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:libcrypt1-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-89092",
+          "xray_id": "XRAY-1102314",
+          "component": "wolfi:glibc-2.44-locale-posix",
+          "severity": "Medium",
+          "cvss": 4.2,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+          "cwe": [
+            "CWE-789"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-8674",
+          "xray_id": "XRAY-1102306",
+          "component": "wolfi:ld-linux-2.44",
+          "severity": "Medium",
+          "cvss": 5.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "cwe": [
+            "CWE-617"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:ld-linux-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:ld-linux-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-8674",
+          "xray_id": "XRAY-1102306",
+          "component": "wolfi:glibc-2.44-locale-posix",
+          "severity": "Medium",
+          "cvss": 5.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "cwe": [
+            "CWE-617"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-8674",
+          "xray_id": "XRAY-1102306",
+          "component": "wolfi:glibc-2.44",
+          "severity": "Medium",
+          "cvss": 5.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "cwe": [
+            "CWE-617"
+          ],
+          "installed_version": "glibc-2.44",
+          "infected_range": "< 2.44-r8",
+          "fix_version": "2.44-r8",
+          "source_component_id": "wolfi:glibc-2.44",
+          "source_id": "alpine://wolfi:glibc-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:glibc-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-8674",
+          "xray_id": "XRAY-1102306",
+          "component": "wolfi:libcrypt1-2.44",
+          "severity": "Medium",
+          "cvss": 5.3,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:A/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "cwe": [
+            "CWE-617"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:libcrypt1-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:libcrypt1-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-85670",
+          "xray_id": "XRAY-1072459",
+          "component": "tokenizers",
+          "severity": "Medium",
+          "cvss": 6.5,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+          "cwe": [
+            "CWE-787"
+          ],
+          "installed_version": "tokenizers",
+          "infected_range": "≤ 0.23.2",
+          "fix_version": null,
+          "source_component_id": "tokenizers",
+          "source_id": "pypi://tokenizers:0.22.2",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/opt/venv/lib/python3.13/site-packages/tokenizers-0.22.2.dist-info/tokenizers:0.22.2",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-75104",
+          "xray_id": "XRAY-1060152",
+          "component": "transformers",
+          "severity": "Medium",
+          "cvss": 5.5,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+          "cwe": [
+            "CWE-22"
+          ],
+          "installed_version": "transformers",
+          "infected_range": "All Versions",
+          "fix_version": null,
+          "source_component_id": "transformers",
+          "source_id": "pypi://transformers:5.13.1",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/opt/venv/lib/python3.13/site-packages/transformers-5.13.1.dist-info/transformers:5.13.1",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-100290",
+          "xray_id": "XRAY-1179885",
+          "component": "wolfi:glibc-2.44-locale-posix",
+          "severity": "Low",
+          "cvss": 3.7,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+          "cwe": [
+            "CWE-415"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-100290",
+          "xray_id": "XRAY-1179885",
+          "component": "wolfi:glibc-2.44",
+          "severity": "Low",
+          "cvss": 3.7,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+          "cwe": [
+            "CWE-415"
+          ],
+          "installed_version": "glibc-2.44",
+          "infected_range": "< 2.44-r25",
+          "fix_version": "2.44-r25",
+          "source_component_id": "wolfi:glibc-2.44",
+          "source_id": "alpine://wolfi:glibc-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:glibc-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-100290",
+          "xray_id": "XRAY-1179885",
+          "component": "wolfi:ld-linux-2.44",
+          "severity": "Low",
+          "cvss": 3.7,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+          "cwe": [
+            "CWE-415"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:ld-linux-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:ld-linux-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-100290",
+          "xray_id": "XRAY-1179885",
+          "component": "wolfi:libcrypt1-2.44",
+          "severity": "Low",
+          "cvss": 3.7,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+          "cwe": [
+            "CWE-415"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:libcrypt1-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:libcrypt1-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-95818",
+          "xray_id": "XRAY-1102316",
+          "component": "wolfi:ld-linux-2.44",
+          "severity": "Low",
+          "cvss": 3.6,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+          "cwe": [
+            "CWE-121"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:ld-linux-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:ld-linux-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-95818",
+          "xray_id": "XRAY-1102316",
+          "component": "wolfi:glibc-2.44-locale-posix",
+          "severity": "Low",
+          "cvss": 3.6,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+          "cwe": [
+            "CWE-121"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:glibc-2.44-locale-posix:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-95818",
+          "xray_id": "XRAY-1102316",
+          "component": "wolfi:glibc-2.44",
+          "severity": "Low",
+          "cvss": 3.6,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+          "cwe": [
+            "CWE-121"
+          ],
+          "installed_version": "glibc-2.44",
+          "infected_range": "< 2.44-r8",
+          "fix_version": "2.44-r8",
+          "source_component_id": "wolfi:glibc-2.44",
+          "source_id": "alpine://wolfi:glibc-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:glibc-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        },
+        {
+          "cve": "CVE-2026-95818",
+          "xray_id": "XRAY-1102316",
+          "component": "wolfi:libcrypt1-2.44",
+          "severity": "Low",
+          "cvss": 3.6,
+          "cvss_version": "3.1",
+          "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:N",
+          "cwe": [
+            "CWE-121"
+          ],
+          "installed_version": "",
+          "infected_range": null,
+          "fix_version": null,
+          "source_component_id": "",
+          "source_id": "alpine://wolfi:libcrypt1-2.44:2.44-r6",
+          "component_physical_path": "sha256__50aca34626f513d0e5abb81268575a9bb8f5f114cbd2038e28b92a503a7623d4.tar.gz/wolfi:libcrypt1-2.44:2.44-r6",
+          "applicability": "Not Covered"
+        }
+      ]
     }
   ],
   "component_treatments": {
@@ -11187,7 +11921,7 @@
       ],
       "reported_fix_version": null,
       "reported_installed_version": null,
-      "last_reviewed": "2026-11-23",
+      "last_reviewed": "2026-12-10",
       "debian_tracker_review": {
         "date": "2026-11-23",
         "trixie": {
@@ -11246,23 +11980,22 @@
           "scan_url": null
         },
         "headroom-mcp-wolfi": {
-          "treatment": "package-pin",
+          "treatment": "package-floor",
           "fixed_version": "1.3.2.1_rc20260601-r0",
           "packages": [
-            "zlib"
+            "wolfi:zlib"
           ],
           "evidence": [
             "images/headroom-mcp/Dockerfile.wolfi",
-            "images/headroom-mcp/SECURITY-20261123.md"
+            "images/headroom-mcp/SECURITY-20261210.md"
           ],
-          "scan_status": "cleared",
-          "scan_tag": "0.45.0-wolfi-v2",
-          "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
-          "scan_url": null,
-          "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
-          "scan_result": "absent-from-report",
-          "remediation_tag": "0.45.0-wolfi-v2",
-          "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
+          "scan_status": "pending",
+          "scan_tag": "0.46.0-wolfi-v1",
+          "scan_digest": "sha256:22490ced9fba2879f178e54b85d6f047f2211b01169ce378afdb3cda247f1b9c",
+          "latest_report_id": "headroom-mcp-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remediation_tag": "0.46.0-wolfi-v2",
+          "remaining": "Build and rescan the exact remediation digest.",
           "prior_treatment": {
             "treatment": "package-pin",
             "fixed_version": "1.3.2.1_rc20260601-r0",
@@ -11273,14 +12006,14 @@
               "images/headroom-mcp/Dockerfile.wolfi",
               "images/headroom-mcp/SECURITY-20261123.md"
             ],
-            "scan_status": "pending",
-            "scan_tag": "0.45.0-wolfi-v1",
-            "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
+            "scan_status": "cleared",
+            "scan_tag": "0.45.0-wolfi-v2",
+            "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
             "scan_url": null,
-            "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
-            "scan_result": "reported",
+            "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
+            "scan_result": "absent-from-report",
             "remediation_tag": "0.45.0-wolfi-v2",
-            "remaining": "Rescan the exact published digest in Artifactory Xray.",
+            "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
             "prior_treatment": {
               "treatment": "package-pin",
               "fixed_version": "1.3.2.1_rc20260601-r0",
@@ -11289,28 +12022,47 @@
               ],
               "evidence": [
                 "images/headroom-mcp/Dockerfile.wolfi",
-                "images/headroom-mcp/SECURITY-20261110.md"
+                "images/headroom-mcp/SECURITY-20261123.md"
               ],
               "scan_status": "pending",
-              "scan_tag": "0.44.0-wolfi-v1",
-              "scan_digest": null,
+              "scan_tag": "0.45.0-wolfi-v1",
+              "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
               "scan_url": null,
-              "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+              "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
               "scan_result": "reported",
-              "remediation_tag": "0.44.0-wolfi-v2",
+              "remediation_tag": "0.45.0-wolfi-v2",
+              "remaining": "Rescan the exact published digest in Artifactory Xray.",
               "prior_treatment": {
-                "treatment": "vendor-fix-pinned",
-                "suite": "wolfi",
+                "treatment": "package-pin",
                 "fixed_version": "1.3.2.1_rc20260601-r0",
-                "evidence": [
-                  "images/headroom-mcp/Dockerfile.wolfi"
+                "packages": [
+                  "zlib"
                 ],
-                "scan_status": "cleared",
-                "scan_tag": "0.42.0-wolfi-v2",
-                "scan_digest": "sha256:39fdf5b64f40080b148f84040f71355169d649ba5e2de56698173e6054c2ed20",
+                "evidence": [
+                  "images/headroom-mcp/Dockerfile.wolfi",
+                  "images/headroom-mcp/SECURITY-20261110.md"
+                ],
+                "scan_status": "pending",
+                "scan_tag": "0.44.0-wolfi-v1",
+                "scan_digest": null,
                 "scan_url": null,
-                "published_digest": null,
-                "scan_result": "absent-from-report"
+                "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+                "scan_result": "reported",
+                "remediation_tag": "0.44.0-wolfi-v2",
+                "prior_treatment": {
+                  "treatment": "vendor-fix-pinned",
+                  "suite": "wolfi",
+                  "fixed_version": "1.3.2.1_rc20260601-r0",
+                  "evidence": [
+                    "images/headroom-mcp/Dockerfile.wolfi"
+                  ],
+                  "scan_status": "cleared",
+                  "scan_tag": "0.42.0-wolfi-v2",
+                  "scan_digest": "sha256:39fdf5b64f40080b148f84040f71355169d649ba5e2de56698173e6054c2ed20",
+                  "scan_url": null,
+                  "published_digest": null,
+                  "scan_result": "absent-from-report"
+                }
               }
             }
           }
@@ -11774,7 +12526,7 @@
       ],
       "reported_fix_version": null,
       "reported_installed_version": null,
-      "last_reviewed": "2026-11-23",
+      "last_reviewed": "2026-12-10",
       "debian_tracker_review": {
         "date": "2026-11-23",
         "trixie": {
@@ -11922,26 +12674,25 @@
           "scan_url": null
         },
         "headroom-mcp-wolfi": {
-          "treatment": "package-pin",
-          "fixed_version": "2.44-r16",
+          "treatment": "package-floor",
+          "fixed_version": "2.44-r25",
           "packages": [
-            "libcrypt1-2.44",
-            "ld-linux-2.44",
-            "glibc-2.44",
-            "glibc-2.44-locale-posix"
+            "wolfi:ld-linux-2.44",
+            "wolfi:glibc-2.44-locale-posix",
+            "wolfi:glibc-2.44",
+            "wolfi:libcrypt1-2.44"
           ],
           "evidence": [
             "images/headroom-mcp/Dockerfile.wolfi",
-            "images/headroom-mcp/SECURITY-20261123.md"
+            "images/headroom-mcp/SECURITY-20261210.md"
           ],
-          "scan_status": "cleared",
-          "scan_tag": "0.45.0-wolfi-v2",
-          "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
-          "scan_url": null,
-          "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
-          "scan_result": "absent-from-report",
-          "remediation_tag": "0.45.0-wolfi-v2",
-          "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
+          "scan_status": "pending",
+          "scan_tag": "0.46.0-wolfi-v1",
+          "scan_digest": "sha256:22490ced9fba2879f178e54b85d6f047f2211b01169ce378afdb3cda247f1b9c",
+          "latest_report_id": "headroom-mcp-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remediation_tag": "0.46.0-wolfi-v2",
+          "remaining": "Build and rescan the exact remediation digest.",
           "prior_treatment": {
             "treatment": "package-pin",
             "fixed_version": "2.44-r16",
@@ -11955,34 +12706,56 @@
               "images/headroom-mcp/Dockerfile.wolfi",
               "images/headroom-mcp/SECURITY-20261123.md"
             ],
-            "scan_status": "pending",
-            "scan_tag": "0.45.0-wolfi-v1",
-            "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
+            "scan_status": "cleared",
+            "scan_tag": "0.45.0-wolfi-v2",
+            "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
             "scan_url": null,
-            "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
-            "scan_result": "reported",
+            "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
+            "scan_result": "absent-from-report",
             "remediation_tag": "0.45.0-wolfi-v2",
-            "remaining": "Rescan the exact published digest in Artifactory Xray.",
+            "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
             "prior_treatment": {
               "treatment": "package-pin",
-              "fixed_version": "2.44-r8",
+              "fixed_version": "2.44-r16",
               "packages": [
-                "glibc-2.44",
-                "glibc-2.44-locale-posix",
+                "libcrypt1-2.44",
                 "ld-linux-2.44",
-                "libcrypt1-2.44"
+                "glibc-2.44",
+                "glibc-2.44-locale-posix"
               ],
               "evidence": [
                 "images/headroom-mcp/Dockerfile.wolfi",
-                "images/headroom-mcp/SECURITY-20261110.md"
+                "images/headroom-mcp/SECURITY-20261123.md"
               ],
               "scan_status": "pending",
-              "scan_tag": "0.44.0-wolfi-v1",
-              "scan_digest": null,
+              "scan_tag": "0.45.0-wolfi-v1",
+              "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
               "scan_url": null,
-              "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+              "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
               "scan_result": "reported",
-              "remediation_tag": "0.44.0-wolfi-v2"
+              "remediation_tag": "0.45.0-wolfi-v2",
+              "remaining": "Rescan the exact published digest in Artifactory Xray.",
+              "prior_treatment": {
+                "treatment": "package-pin",
+                "fixed_version": "2.44-r8",
+                "packages": [
+                  "glibc-2.44",
+                  "glibc-2.44-locale-posix",
+                  "ld-linux-2.44",
+                  "libcrypt1-2.44"
+                ],
+                "evidence": [
+                  "images/headroom-mcp/Dockerfile.wolfi",
+                  "images/headroom-mcp/SECURITY-20261110.md"
+                ],
+                "scan_status": "pending",
+                "scan_tag": "0.44.0-wolfi-v1",
+                "scan_digest": null,
+                "scan_url": null,
+                "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+                "scan_result": "reported",
+                "remediation_tag": "0.44.0-wolfi-v2"
+              }
             }
           }
         }
@@ -12609,7 +13382,7 @@
       ],
       "reported_fix_version": null,
       "reported_installed_version": null,
-      "last_reviewed": "2026-11-23",
+      "last_reviewed": "2026-12-10",
       "debian_tracker_review": {
         "date": "2026-11-23",
         "trixie": {
@@ -12757,26 +13530,25 @@
           "scan_url": null
         },
         "headroom-mcp-wolfi": {
-          "treatment": "package-pin",
-          "fixed_version": "2.44-r16",
+          "treatment": "package-floor",
+          "fixed_version": "2.44-r25",
           "packages": [
-            "glibc-2.44-locale-posix",
-            "glibc-2.44",
-            "libcrypt1-2.44",
-            "ld-linux-2.44"
+            "wolfi:ld-linux-2.44",
+            "wolfi:glibc-2.44-locale-posix",
+            "wolfi:glibc-2.44",
+            "wolfi:libcrypt1-2.44"
           ],
           "evidence": [
             "images/headroom-mcp/Dockerfile.wolfi",
-            "images/headroom-mcp/SECURITY-20261123.md"
+            "images/headroom-mcp/SECURITY-20261210.md"
           ],
-          "scan_status": "cleared",
-          "scan_tag": "0.45.0-wolfi-v2",
-          "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
-          "scan_url": null,
-          "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
-          "scan_result": "absent-from-report",
-          "remediation_tag": "0.45.0-wolfi-v2",
-          "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
+          "scan_status": "pending",
+          "scan_tag": "0.46.0-wolfi-v1",
+          "scan_digest": "sha256:22490ced9fba2879f178e54b85d6f047f2211b01169ce378afdb3cda247f1b9c",
+          "latest_report_id": "headroom-mcp-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remediation_tag": "0.46.0-wolfi-v2",
+          "remaining": "Build and rescan the exact remediation digest.",
           "prior_treatment": {
             "treatment": "package-pin",
             "fixed_version": "2.44-r16",
@@ -12790,34 +13562,56 @@
               "images/headroom-mcp/Dockerfile.wolfi",
               "images/headroom-mcp/SECURITY-20261123.md"
             ],
-            "scan_status": "pending",
-            "scan_tag": "0.45.0-wolfi-v1",
-            "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
+            "scan_status": "cleared",
+            "scan_tag": "0.45.0-wolfi-v2",
+            "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
             "scan_url": null,
-            "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
-            "scan_result": "reported",
+            "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
+            "scan_result": "absent-from-report",
             "remediation_tag": "0.45.0-wolfi-v2",
-            "remaining": "Rescan the exact published digest in Artifactory Xray.",
+            "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
             "prior_treatment": {
               "treatment": "package-pin",
-              "fixed_version": "2.44-r8",
+              "fixed_version": "2.44-r16",
               "packages": [
-                "glibc-2.44",
                 "glibc-2.44-locale-posix",
-                "ld-linux-2.44",
-                "libcrypt1-2.44"
+                "glibc-2.44",
+                "libcrypt1-2.44",
+                "ld-linux-2.44"
               ],
               "evidence": [
                 "images/headroom-mcp/Dockerfile.wolfi",
-                "images/headroom-mcp/SECURITY-20261110.md"
+                "images/headroom-mcp/SECURITY-20261123.md"
               ],
               "scan_status": "pending",
-              "scan_tag": "0.44.0-wolfi-v1",
-              "scan_digest": null,
+              "scan_tag": "0.45.0-wolfi-v1",
+              "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
               "scan_url": null,
-              "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+              "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
               "scan_result": "reported",
-              "remediation_tag": "0.44.0-wolfi-v2"
+              "remediation_tag": "0.45.0-wolfi-v2",
+              "remaining": "Rescan the exact published digest in Artifactory Xray.",
+              "prior_treatment": {
+                "treatment": "package-pin",
+                "fixed_version": "2.44-r8",
+                "packages": [
+                  "glibc-2.44",
+                  "glibc-2.44-locale-posix",
+                  "ld-linux-2.44",
+                  "libcrypt1-2.44"
+                ],
+                "evidence": [
+                  "images/headroom-mcp/Dockerfile.wolfi",
+                  "images/headroom-mcp/SECURITY-20261110.md"
+                ],
+                "scan_status": "pending",
+                "scan_tag": "0.44.0-wolfi-v1",
+                "scan_digest": null,
+                "scan_url": null,
+                "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+                "scan_result": "reported",
+                "remediation_tag": "0.44.0-wolfi-v2"
+              }
             }
           }
         }
@@ -13202,7 +13996,7 @@
       ],
       "reported_fix_version": null,
       "reported_installed_version": null,
-      "last_reviewed": "2026-11-23",
+      "last_reviewed": "2026-12-10",
       "debian_tracker_review": {
         "date": "2026-11-23",
         "trixie": {
@@ -13361,26 +14155,25 @@
           "scan_url": null
         },
         "headroom-mcp-wolfi": {
-          "treatment": "package-pin",
-          "fixed_version": "2.44-r16",
+          "treatment": "package-floor",
+          "fixed_version": "2.44-r25",
           "packages": [
-            "glibc-2.44-locale-posix",
-            "glibc-2.44",
-            "ld-linux-2.44",
-            "libcrypt1-2.44"
+            "wolfi:glibc-2.44",
+            "wolfi:ld-linux-2.44",
+            "wolfi:libcrypt1-2.44",
+            "wolfi:glibc-2.44-locale-posix"
           ],
           "evidence": [
             "images/headroom-mcp/Dockerfile.wolfi",
-            "images/headroom-mcp/SECURITY-20261123.md"
+            "images/headroom-mcp/SECURITY-20261210.md"
           ],
-          "scan_status": "cleared",
-          "scan_tag": "0.45.0-wolfi-v2",
-          "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
-          "scan_url": null,
-          "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
-          "scan_result": "absent-from-report",
-          "remediation_tag": "0.45.0-wolfi-v2",
-          "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
+          "scan_status": "pending",
+          "scan_tag": "0.46.0-wolfi-v1",
+          "scan_digest": "sha256:22490ced9fba2879f178e54b85d6f047f2211b01169ce378afdb3cda247f1b9c",
+          "latest_report_id": "headroom-mcp-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remediation_tag": "0.46.0-wolfi-v2",
+          "remaining": "Build and rescan the exact remediation digest.",
           "prior_treatment": {
             "treatment": "package-pin",
             "fixed_version": "2.44-r16",
@@ -13394,34 +14187,56 @@
               "images/headroom-mcp/Dockerfile.wolfi",
               "images/headroom-mcp/SECURITY-20261123.md"
             ],
-            "scan_status": "pending",
-            "scan_tag": "0.45.0-wolfi-v1",
-            "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
+            "scan_status": "cleared",
+            "scan_tag": "0.45.0-wolfi-v2",
+            "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
             "scan_url": null,
-            "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
-            "scan_result": "reported",
+            "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
+            "scan_result": "absent-from-report",
             "remediation_tag": "0.45.0-wolfi-v2",
-            "remaining": "Rescan the exact published digest in Artifactory Xray.",
+            "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
             "prior_treatment": {
               "treatment": "package-pin",
-              "fixed_version": "2.44-r8",
+              "fixed_version": "2.44-r16",
               "packages": [
-                "glibc-2.44",
                 "glibc-2.44-locale-posix",
+                "glibc-2.44",
                 "ld-linux-2.44",
                 "libcrypt1-2.44"
               ],
               "evidence": [
                 "images/headroom-mcp/Dockerfile.wolfi",
-                "images/headroom-mcp/SECURITY-20261110.md"
+                "images/headroom-mcp/SECURITY-20261123.md"
               ],
               "scan_status": "pending",
-              "scan_tag": "0.44.0-wolfi-v1",
-              "scan_digest": null,
+              "scan_tag": "0.45.0-wolfi-v1",
+              "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
               "scan_url": null,
-              "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+              "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
               "scan_result": "reported",
-              "remediation_tag": "0.44.0-wolfi-v2"
+              "remediation_tag": "0.45.0-wolfi-v2",
+              "remaining": "Rescan the exact published digest in Artifactory Xray.",
+              "prior_treatment": {
+                "treatment": "package-pin",
+                "fixed_version": "2.44-r8",
+                "packages": [
+                  "glibc-2.44",
+                  "glibc-2.44-locale-posix",
+                  "ld-linux-2.44",
+                  "libcrypt1-2.44"
+                ],
+                "evidence": [
+                  "images/headroom-mcp/Dockerfile.wolfi",
+                  "images/headroom-mcp/SECURITY-20261110.md"
+                ],
+                "scan_status": "pending",
+                "scan_tag": "0.44.0-wolfi-v1",
+                "scan_digest": null,
+                "scan_url": null,
+                "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+                "scan_result": "reported",
+                "remediation_tag": "0.44.0-wolfi-v2"
+              }
             }
           }
         }
@@ -13604,7 +14419,7 @@
       ],
       "reported_fix_version": null,
       "reported_installed_version": null,
-      "last_reviewed": "2026-11-23",
+      "last_reviewed": "2026-12-10",
       "debian_tracker_review": {
         "date": "2026-11-23",
         "trixie": {
@@ -13681,26 +14496,25 @@
           "scan_url": null
         },
         "headroom-mcp-wolfi": {
-          "treatment": "package-pin",
-          "fixed_version": "2.44-r16",
+          "treatment": "package-floor",
+          "fixed_version": "2.44-r25",
           "packages": [
-            "glibc-2.44-locale-posix",
-            "libcrypt1-2.44",
-            "glibc-2.44",
-            "ld-linux-2.44"
+            "wolfi:ld-linux-2.44",
+            "wolfi:glibc-2.44-locale-posix",
+            "wolfi:glibc-2.44",
+            "wolfi:libcrypt1-2.44"
           ],
           "evidence": [
             "images/headroom-mcp/Dockerfile.wolfi",
-            "images/headroom-mcp/SECURITY-20261123.md"
+            "images/headroom-mcp/SECURITY-20261210.md"
           ],
-          "scan_status": "cleared",
-          "scan_tag": "0.45.0-wolfi-v2",
-          "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
-          "scan_url": null,
-          "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
-          "scan_result": "absent-from-report",
-          "remediation_tag": "0.45.0-wolfi-v2",
-          "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
+          "scan_status": "pending",
+          "scan_tag": "0.46.0-wolfi-v1",
+          "scan_digest": "sha256:22490ced9fba2879f178e54b85d6f047f2211b01169ce378afdb3cda247f1b9c",
+          "latest_report_id": "headroom-mcp-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remediation_tag": "0.46.0-wolfi-v2",
+          "remaining": "Build and rescan the exact remediation digest.",
           "prior_treatment": {
             "treatment": "package-pin",
             "fixed_version": "2.44-r16",
@@ -13714,34 +14528,56 @@
               "images/headroom-mcp/Dockerfile.wolfi",
               "images/headroom-mcp/SECURITY-20261123.md"
             ],
-            "scan_status": "pending",
-            "scan_tag": "0.45.0-wolfi-v1",
-            "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
+            "scan_status": "cleared",
+            "scan_tag": "0.45.0-wolfi-v2",
+            "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
             "scan_url": null,
-            "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
-            "scan_result": "reported",
+            "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
+            "scan_result": "absent-from-report",
             "remediation_tag": "0.45.0-wolfi-v2",
-            "remaining": "Rescan the exact published digest in Artifactory Xray.",
+            "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
             "prior_treatment": {
               "treatment": "package-pin",
-              "fixed_version": "2.44-r8",
+              "fixed_version": "2.44-r16",
               "packages": [
-                "glibc-2.44",
                 "glibc-2.44-locale-posix",
-                "ld-linux-2.44",
-                "libcrypt1-2.44"
+                "libcrypt1-2.44",
+                "glibc-2.44",
+                "ld-linux-2.44"
               ],
               "evidence": [
                 "images/headroom-mcp/Dockerfile.wolfi",
-                "images/headroom-mcp/SECURITY-20261110.md"
+                "images/headroom-mcp/SECURITY-20261123.md"
               ],
               "scan_status": "pending",
-              "scan_tag": "0.44.0-wolfi-v1",
-              "scan_digest": null,
+              "scan_tag": "0.45.0-wolfi-v1",
+              "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
               "scan_url": null,
-              "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+              "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
               "scan_result": "reported",
-              "remediation_tag": "0.44.0-wolfi-v2"
+              "remediation_tag": "0.45.0-wolfi-v2",
+              "remaining": "Rescan the exact published digest in Artifactory Xray.",
+              "prior_treatment": {
+                "treatment": "package-pin",
+                "fixed_version": "2.44-r8",
+                "packages": [
+                  "glibc-2.44",
+                  "glibc-2.44-locale-posix",
+                  "ld-linux-2.44",
+                  "libcrypt1-2.44"
+                ],
+                "evidence": [
+                  "images/headroom-mcp/Dockerfile.wolfi",
+                  "images/headroom-mcp/SECURITY-20261110.md"
+                ],
+                "scan_status": "pending",
+                "scan_tag": "0.44.0-wolfi-v1",
+                "scan_digest": null,
+                "scan_url": null,
+                "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+                "scan_result": "reported",
+                "remediation_tag": "0.44.0-wolfi-v2"
+              }
             }
           }
         }
@@ -14127,7 +14963,7 @@
       ],
       "reported_fix_version": null,
       "reported_installed_version": null,
-      "last_reviewed": "2026-11-23",
+      "last_reviewed": "2026-12-10",
       "tracker_url": "https://github.com/advisories/GHSA-fv5v-hfxp-5379",
       "images": {
         "headroom-mcp": {
@@ -14143,25 +14979,21 @@
         },
         "headroom-mcp-wolfi": {
           "treatment": "source-patch",
-          "fixed_version": "5.17.0 with downstream checkpoint shard path guard",
+          "fixed_version": "5.17.0+rcamarda1",
           "packages": [
             "transformers"
           ],
           "evidence": [
             "images/headroom-mcp/Dockerfile.wolfi",
-            "images/headroom-mcp/SECURITY-20261123.md",
-            "images/headroom-mcp/security-regression.py",
-            "images/headroom-mcp/patch-transformers-shards.py",
-            "images/headroom-mcp/build-patched-python-wheels.sh"
+            "images/headroom-mcp/SECURITY-20261210.md"
           ],
-          "scan_status": "still-reported",
-          "scan_tag": "0.45.0-wolfi-v2",
-          "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
-          "scan_url": null,
-          "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
-          "scan_result": "still-reported",
-          "remediation_tag": "0.45.0-wolfi-v3",
-          "remaining": "The v2 digest already carries the source fix. Build a source-patched wheel for v3 and rescan its exact digest. Metadata matches may persist.",
+          "scan_status": "pending",
+          "scan_tag": "0.46.0-wolfi-v1",
+          "scan_digest": "sha256:22490ced9fba2879f178e54b85d6f047f2211b01169ce378afdb3cda247f1b9c",
+          "latest_report_id": "headroom-mcp-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remediation_tag": "0.46.0-wolfi-v2",
+          "remaining": "Build and rescan the exact remediation digest.",
           "prior_treatment": {
             "treatment": "source-patch",
             "fixed_version": "5.17.0 with downstream checkpoint shard path guard",
@@ -14172,66 +15004,88 @@
               "images/headroom-mcp/Dockerfile.wolfi",
               "images/headroom-mcp/SECURITY-20261123.md",
               "images/headroom-mcp/security-regression.py",
-              "images/headroom-mcp/patch-transformers-shards.py"
+              "images/headroom-mcp/patch-transformers-shards.py",
+              "images/headroom-mcp/build-patched-python-wheels.sh"
             ],
-            "scan_status": "pending",
-            "scan_tag": "0.45.0-wolfi-v1",
-            "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
+            "scan_status": "still-reported",
+            "scan_tag": "0.45.0-wolfi-v2",
+            "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
             "scan_url": null,
-            "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
-            "scan_result": "reported",
-            "remediation_tag": "0.45.0-wolfi-v2",
-            "remaining": "Rescan the exact published digest in Artifactory Xray. A version-based scan may continue to flag the source-patched package.",
+            "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
+            "scan_result": "still-reported",
+            "remediation_tag": "0.45.0-wolfi-v3",
+            "remaining": "The v2 digest already carries the source fix. Build a source-patched wheel for v3 and rescan its exact digest. Metadata matches may persist.",
             "prior_treatment": {
               "treatment": "source-patch",
-              "fixed_version": null,
+              "fixed_version": "5.17.0 with downstream checkpoint shard path guard",
               "packages": [
                 "transformers"
               ],
               "evidence": [
                 "images/headroom-mcp/Dockerfile.wolfi",
-                "images/headroom-mcp/patch-transformers-shards.py",
-                "images/headroom-mcp/SECURITY-20261110.md",
-                "images/headroom-mcp/patch-transformers-shards.py",
-                "images/headroom-mcp/security-regression.py"
+                "images/headroom-mcp/SECURITY-20261123.md",
+                "images/headroom-mcp/security-regression.py",
+                "images/headroom-mcp/patch-transformers-shards.py"
               ],
               "scan_status": "pending",
-              "scan_tag": "0.44.0-wolfi-v1",
-              "scan_digest": null,
+              "scan_tag": "0.45.0-wolfi-v1",
+              "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
               "scan_url": null,
-              "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+              "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
               "scan_result": "reported",
-              "remediation_tag": "0.44.0-wolfi-v2",
-              "replacement_build": "Transformers 5.17.0 with downstream checkpoint shard path guard",
+              "remediation_tag": "0.45.0-wolfi-v2",
+              "remaining": "Rescan the exact published digest in Artifactory Xray. A version-based scan may continue to flag the source-patched package.",
               "prior_treatment": {
-                "treatment": "no-fix-mitigated",
-                "suite": "wolfi",
+                "treatment": "source-patch",
                 "fixed_version": null,
+                "packages": [
+                  "transformers"
+                ],
                 "evidence": [
                   "images/headroom-mcp/Dockerfile.wolfi",
-                  "images/headroom-mcp/patch-transformers-shards.py"
+                  "images/headroom-mcp/patch-transformers-shards.py",
+                  "images/headroom-mcp/SECURITY-20261110.md",
+                  "images/headroom-mcp/patch-transformers-shards.py",
+                  "images/headroom-mcp/security-regression.py"
                 ],
-                "scan_status": "still-reported",
-                "scan_tag": "0.42.0-wolfi-v2",
-                "scan_digest": "sha256:39fdf5b64f40080b148f84040f71355169d649ba5e2de56698173e6054c2ed20",
+                "scan_status": "pending",
+                "scan_tag": "0.44.0-wolfi-v1",
+                "scan_digest": null,
                 "scan_url": null,
-                "published_digest": null,
-                "scan_result": "still-reported",
-                "checked_upstream": {
-                  "date": "2026-10-28",
-                  "releases_checked": [
-                    "5.17.0",
-                    "5.20.2",
-                    "5.21.0"
+                "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+                "scan_result": "reported",
+                "remediation_tag": "0.44.0-wolfi-v2",
+                "replacement_build": "Transformers 5.17.0 with downstream checkpoint shard path guard",
+                "prior_treatment": {
+                  "treatment": "no-fix-mitigated",
+                  "suite": "wolfi",
+                  "fixed_version": null,
+                  "evidence": [
+                    "images/headroom-mcp/Dockerfile.wolfi",
+                    "images/headroom-mcp/patch-transformers-shards.py"
                   ],
-                  "result": "no shard-path validation in any release; no advisory fixed_version found"
-                },
-                "mitigation": "Build-time guard in patch-transformers-shards.py rejects absolute/.. shard names and escaping local model paths; anchor and marker asserted at build."
+                  "scan_status": "still-reported",
+                  "scan_tag": "0.42.0-wolfi-v2",
+                  "scan_digest": "sha256:39fdf5b64f40080b148f84040f71355169d649ba5e2de56698173e6054c2ed20",
+                  "scan_url": null,
+                  "published_digest": null,
+                  "scan_result": "still-reported",
+                  "checked_upstream": {
+                    "date": "2026-10-28",
+                    "releases_checked": [
+                      "5.17.0",
+                      "5.20.2",
+                      "5.21.0"
+                    ],
+                    "result": "no shard-path validation in any release; no advisory fixed_version found"
+                  },
+                  "mitigation": "Build-time guard in patch-transformers-shards.py rejects absolute/.. shard names and escaping local model paths; anchor and marker asserted at build."
+                }
               }
-            }
-          },
-          "scanned_installed_version": "5.17.0",
-          "replacement_build": "5.17.0+rcamarda1"
+            },
+            "scanned_installed_version": "5.17.0",
+            "replacement_build": "5.17.0+rcamarda1"
+          }
         }
       },
       "remaining": "No upstream fix in transformers 5.17.0, 5.20.2 or 5.21.0 (latest on PyPI 2026-10-28). Xray reports by version and still lists transformers 5.17.0 on 0.42.0-wolfi-v2 (digest sha256:39fdf5b64f40080b148f84040f71355169d649ba5e2de56698173e6054c2ed20). Treatment: no-fix, mitigated by downstream guard. Reachability: the guard covers checkpoint shard filenames from index.json; loading from the Hub uses the same code path but is not separately analysed. Suggested Xray exception for this image only, pending Rob approval."
@@ -14313,7 +15167,7 @@
       ],
       "reported_fix_version": null,
       "reported_installed_version": null,
-      "last_reviewed": "2026-11-23",
+      "last_reviewed": "2026-12-10",
       "tracker_url": null,
       "images": {
         "headroom-mcp": {
@@ -14346,19 +15200,15 @@
           ],
           "evidence": [
             "images/headroom-mcp/Dockerfile.wolfi",
-            "images/headroom-mcp/SECURITY-20261123.md",
-            "images/headroom-mcp/security-regression.py",
-            "images/headroom-mcp/patches/tokenizers/0002-bpe-reject-invalid-prefix-0.22.2.patch",
-            "images/headroom-mcp/patches/tokenizers/0001-bpe-reject-invalid-merges-CVE-2026-85670.patch"
+            "images/headroom-mcp/SECURITY-20261210.md"
           ],
-          "scan_status": "cleared",
-          "scan_tag": "0.45.0-wolfi-v2",
-          "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
-          "scan_url": null,
-          "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
-          "scan_result": "absent-from-report",
-          "remediation_tag": "0.45.0-wolfi-v2",
-          "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
+          "scan_status": "pending",
+          "scan_tag": "0.46.0-wolfi-v1",
+          "scan_digest": "sha256:22490ced9fba2879f178e54b85d6f047f2211b01169ce378afdb3cda247f1b9c",
+          "latest_report_id": "headroom-mcp-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remediation_tag": "0.46.0-wolfi-v2",
+          "remaining": "Build and rescan the exact remediation digest.",
           "prior_treatment": {
             "treatment": "source-patch",
             "fixed_version": "0.23.3+rcamarda1",
@@ -14372,48 +15222,70 @@
               "images/headroom-mcp/patches/tokenizers/0002-bpe-reject-invalid-prefix-0.22.2.patch",
               "images/headroom-mcp/patches/tokenizers/0001-bpe-reject-invalid-merges-CVE-2026-85670.patch"
             ],
-            "scan_status": "pending",
-            "scan_tag": "0.45.0-wolfi-v1",
-            "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
+            "scan_status": "cleared",
+            "scan_tag": "0.45.0-wolfi-v2",
+            "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
             "scan_url": null,
-            "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
-            "scan_result": "reported",
+            "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
+            "scan_result": "absent-from-report",
             "remediation_tag": "0.45.0-wolfi-v2",
-            "remaining": "Rescan the exact published digest in Artifactory Xray. Check Gnosis independently for the Python wheel and embedded copies. A version-based scan may continue to flag the source-patched package.",
+            "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
             "prior_treatment": {
-              "treatment": "downstream-source-patch",
-              "fixed_version": null,
+              "treatment": "source-patch",
+              "fixed_version": "0.23.3+rcamarda1",
               "packages": [
                 "tokenizers"
               ],
               "evidence": [
                 "images/headroom-mcp/Dockerfile.wolfi",
-                "images/headroom-mcp/SECURITY-20261110.md",
-                "images/headroom-mcp/patches/tokenizers/0001-bpe-reject-invalid-merges-CVE-2026-85670.patch",
+                "images/headroom-mcp/SECURITY-20261123.md",
+                "images/headroom-mcp/security-regression.py",
                 "images/headroom-mcp/patches/tokenizers/0002-bpe-reject-invalid-prefix-0.22.2.patch",
-                "images/headroom-mcp/security-regression.py"
+                "images/headroom-mcp/patches/tokenizers/0001-bpe-reject-invalid-merges-CVE-2026-85670.patch"
               ],
               "scan_status": "pending",
-              "scan_tag": "0.44.0-wolfi-v1",
-              "scan_digest": null,
+              "scan_tag": "0.45.0-wolfi-v1",
+              "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
               "scan_url": null,
-              "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+              "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
               "scan_result": "reported",
-              "remediation_tag": "0.44.0-wolfi-v2",
-              "replacement_build": "Python tokenizers 0.23.3+rcamarda1 and guarded Rust crates 0.22.2 and 0.23.2",
+              "remediation_tag": "0.45.0-wolfi-v2",
+              "remaining": "Rescan the exact published digest in Artifactory Xray. Check Gnosis independently for the Python wheel and embedded copies. A version-based scan may continue to flag the source-patched package.",
               "prior_treatment": {
-                "treatment": "version-pinned",
-                "suite": "wolfi",
-                "fixed_version": "0.23.3",
-                "evidence": [
-                  "images/headroom-mcp/Dockerfile.wolfi"
+                "treatment": "downstream-source-patch",
+                "fixed_version": null,
+                "packages": [
+                  "tokenizers"
                 ],
-                "scan_status": "cleared",
-                "scan_tag": "0.42.0-wolfi-v2",
-                "scan_digest": "sha256:39fdf5b64f40080b148f84040f71355169d649ba5e2de56698173e6054c2ed20",
+                "evidence": [
+                  "images/headroom-mcp/Dockerfile.wolfi",
+                  "images/headroom-mcp/SECURITY-20261110.md",
+                  "images/headroom-mcp/patches/tokenizers/0001-bpe-reject-invalid-merges-CVE-2026-85670.patch",
+                  "images/headroom-mcp/patches/tokenizers/0002-bpe-reject-invalid-prefix-0.22.2.patch",
+                  "images/headroom-mcp/security-regression.py"
+                ],
+                "scan_status": "pending",
+                "scan_tag": "0.44.0-wolfi-v1",
+                "scan_digest": null,
                 "scan_url": null,
-                "published_digest": null,
-                "scan_result": "absent-from-report"
+                "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+                "scan_result": "reported",
+                "remediation_tag": "0.44.0-wolfi-v2",
+                "replacement_build": "Python tokenizers 0.23.3+rcamarda1 and guarded Rust crates 0.22.2 and 0.23.2",
+                "prior_treatment": {
+                  "treatment": "version-pinned",
+                  "suite": "wolfi",
+                  "fixed_version": "0.23.3",
+                  "evidence": [
+                    "images/headroom-mcp/Dockerfile.wolfi"
+                  ],
+                  "scan_status": "cleared",
+                  "scan_tag": "0.42.0-wolfi-v2",
+                  "scan_digest": "sha256:39fdf5b64f40080b148f84040f71355169d649ba5e2de56698173e6054c2ed20",
+                  "scan_url": null,
+                  "published_digest": null,
+                  "scan_result": "absent-from-report"
+                }
               }
             }
           }
@@ -15642,7 +16514,7 @@
       "reported_cwe": [],
       "reported_fix_version": "20260909-r3",
       "reported_installed_version": "20260611-r1",
-      "last_reviewed": "2026-11-23",
+      "last_reviewed": "2026-12-10",
       "tracker_url": "https://avd.aquasec.com/nvd/cve-2026-111943",
       "official_fixed_version": null,
       "patch_sha256": null,
@@ -15668,23 +16540,22 @@
           "scan_url": null
         },
         "headroom-mcp-wolfi": {
-          "treatment": "package-pin",
+          "treatment": "package-floor",
           "fixed_version": "20260909-r3",
           "packages": [
-            "ca-certificates-bundle"
+            "wolfi:ca-certificates-bundle"
           ],
           "evidence": [
             "images/headroom-mcp/Dockerfile.wolfi",
-            "images/headroom-mcp/SECURITY-20261123.md"
+            "images/headroom-mcp/SECURITY-20261210.md"
           ],
-          "scan_status": "cleared",
-          "scan_tag": "0.45.0-wolfi-v2",
-          "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
-          "scan_url": null,
-          "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
-          "scan_result": "absent-from-report",
-          "remediation_tag": "0.45.0-wolfi-v2",
-          "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
+          "scan_status": "pending",
+          "scan_tag": "0.46.0-wolfi-v1",
+          "scan_digest": "sha256:22490ced9fba2879f178e54b85d6f047f2211b01169ce378afdb3cda247f1b9c",
+          "latest_report_id": "headroom-mcp-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remediation_tag": "0.46.0-wolfi-v2",
+          "remaining": "Build and rescan the exact remediation digest.",
           "prior_treatment": {
             "treatment": "package-pin",
             "fixed_version": "20260909-r3",
@@ -15695,14 +16566,14 @@
               "images/headroom-mcp/Dockerfile.wolfi",
               "images/headroom-mcp/SECURITY-20261123.md"
             ],
-            "scan_status": "pending",
-            "scan_tag": "0.45.0-wolfi-v1",
-            "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
+            "scan_status": "cleared",
+            "scan_tag": "0.45.0-wolfi-v2",
+            "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
             "scan_url": null,
-            "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
-            "scan_result": "reported",
+            "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
+            "scan_result": "absent-from-report",
             "remediation_tag": "0.45.0-wolfi-v2",
-            "remaining": "Rescan the exact published digest in Artifactory Xray.",
+            "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
             "prior_treatment": {
               "treatment": "package-pin",
               "fixed_version": "20260909-r3",
@@ -15711,15 +16582,34 @@
               ],
               "evidence": [
                 "images/headroom-mcp/Dockerfile.wolfi",
-                "images/headroom-mcp/SECURITY-20261110.md"
+                "images/headroom-mcp/SECURITY-20261123.md"
               ],
               "scan_status": "pending",
-              "scan_tag": "0.44.0-wolfi-v1",
-              "scan_digest": null,
+              "scan_tag": "0.45.0-wolfi-v1",
+              "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
               "scan_url": null,
-              "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+              "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
               "scan_result": "reported",
-              "remediation_tag": "0.44.0-wolfi-v2"
+              "remediation_tag": "0.45.0-wolfi-v2",
+              "remaining": "Rescan the exact published digest in Artifactory Xray.",
+              "prior_treatment": {
+                "treatment": "package-pin",
+                "fixed_version": "20260909-r3",
+                "packages": [
+                  "ca-certificates-bundle"
+                ],
+                "evidence": [
+                  "images/headroom-mcp/Dockerfile.wolfi",
+                  "images/headroom-mcp/SECURITY-20261110.md"
+                ],
+                "scan_status": "pending",
+                "scan_tag": "0.44.0-wolfi-v1",
+                "scan_digest": null,
+                "scan_url": null,
+                "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+                "scan_result": "reported",
+                "remediation_tag": "0.44.0-wolfi-v2"
+              }
             }
           }
         },
@@ -15888,7 +16778,7 @@
       ],
       "reported_fix_version": "2.14.2",
       "reported_installed_version": "2.13.4",
-      "last_reviewed": "2026-11-23",
+      "last_reviewed": "2026-12-10",
       "tracker_url": "https://github.com/pydantic/pydantic/security/advisories/GHSA-3r8g-cqwr-jr29",
       "official_fixed_version": "2.14.2",
       "patch_sha256": null,
@@ -15913,17 +16803,15 @@
           ],
           "evidence": [
             "images/headroom-mcp/Dockerfile.wolfi",
-            "images/headroom-mcp/SECURITY-20261123.md",
-            "images/headroom-mcp/security-regression.py"
+            "images/headroom-mcp/SECURITY-20261210.md"
           ],
-          "scan_status": "cleared",
-          "scan_tag": "0.45.0-wolfi-v2",
-          "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
-          "scan_url": null,
-          "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
-          "scan_result": "absent-from-report",
-          "remediation_tag": "0.45.0-wolfi-v2",
-          "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
+          "scan_status": "pending",
+          "scan_tag": "0.46.0-wolfi-v1",
+          "scan_digest": "sha256:22490ced9fba2879f178e54b85d6f047f2211b01169ce378afdb3cda247f1b9c",
+          "latest_report_id": "headroom-mcp-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remediation_tag": "0.46.0-wolfi-v2",
+          "remaining": "Build and rescan the exact remediation digest.",
           "prior_treatment": {
             "treatment": "dependency-pin",
             "fixed_version": "2.14.2",
@@ -15935,14 +16823,14 @@
               "images/headroom-mcp/SECURITY-20261123.md",
               "images/headroom-mcp/security-regression.py"
             ],
-            "scan_status": "pending",
-            "scan_tag": "0.45.0-wolfi-v1",
-            "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
+            "scan_status": "cleared",
+            "scan_tag": "0.45.0-wolfi-v2",
+            "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
             "scan_url": null,
-            "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
-            "scan_result": "reported",
+            "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
+            "scan_result": "absent-from-report",
             "remediation_tag": "0.45.0-wolfi-v2",
-            "remaining": "Rescan the exact published digest in Artifactory Xray.",
+            "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
             "prior_treatment": {
               "treatment": "dependency-pin",
               "fixed_version": "2.14.2",
@@ -15951,15 +16839,35 @@
               ],
               "evidence": [
                 "images/headroom-mcp/Dockerfile.wolfi",
-                "images/headroom-mcp/SECURITY-20261110.md"
+                "images/headroom-mcp/SECURITY-20261123.md",
+                "images/headroom-mcp/security-regression.py"
               ],
               "scan_status": "pending",
-              "scan_tag": "0.44.0-wolfi-v1",
-              "scan_digest": null,
+              "scan_tag": "0.45.0-wolfi-v1",
+              "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
               "scan_url": null,
-              "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+              "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
               "scan_result": "reported",
-              "remediation_tag": "0.44.0-wolfi-v2"
+              "remediation_tag": "0.45.0-wolfi-v2",
+              "remaining": "Rescan the exact published digest in Artifactory Xray.",
+              "prior_treatment": {
+                "treatment": "dependency-pin",
+                "fixed_version": "2.14.2",
+                "packages": [
+                  "pydantic"
+                ],
+                "evidence": [
+                  "images/headroom-mcp/Dockerfile.wolfi",
+                  "images/headroom-mcp/SECURITY-20261110.md"
+                ],
+                "scan_status": "pending",
+                "scan_tag": "0.44.0-wolfi-v1",
+                "scan_digest": null,
+                "scan_url": null,
+                "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+                "scan_result": "reported",
+                "remediation_tag": "0.44.0-wolfi-v2"
+              }
             }
           }
         },
@@ -16051,7 +16959,7 @@
       ],
       "reported_fix_version": "2.14.0",
       "reported_installed_version": "2.13.4",
-      "last_reviewed": "2026-11-23",
+      "last_reviewed": "2026-12-10",
       "tracker_url": "https://github.com/pydantic/pydantic/security/advisories/GHSA-gj4f-r7mf-jjxh",
       "official_fixed_version": "2.14.0",
       "patch_sha256": null,
@@ -16076,17 +16984,15 @@
           ],
           "evidence": [
             "images/headroom-mcp/Dockerfile.wolfi",
-            "images/headroom-mcp/SECURITY-20261123.md",
-            "images/headroom-mcp/security-regression.py"
+            "images/headroom-mcp/SECURITY-20261210.md"
           ],
-          "scan_status": "cleared",
-          "scan_tag": "0.45.0-wolfi-v2",
-          "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
-          "scan_url": null,
-          "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
-          "scan_result": "absent-from-report",
-          "remediation_tag": "0.45.0-wolfi-v2",
-          "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
+          "scan_status": "pending",
+          "scan_tag": "0.46.0-wolfi-v1",
+          "scan_digest": "sha256:22490ced9fba2879f178e54b85d6f047f2211b01169ce378afdb3cda247f1b9c",
+          "latest_report_id": "headroom-mcp-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remediation_tag": "0.46.0-wolfi-v2",
+          "remaining": "Build and rescan the exact remediation digest.",
           "prior_treatment": {
             "treatment": "dependency-pin",
             "fixed_version": "2.14.2",
@@ -16098,14 +17004,14 @@
               "images/headroom-mcp/SECURITY-20261123.md",
               "images/headroom-mcp/security-regression.py"
             ],
-            "scan_status": "pending",
-            "scan_tag": "0.45.0-wolfi-v1",
-            "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
+            "scan_status": "cleared",
+            "scan_tag": "0.45.0-wolfi-v2",
+            "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
             "scan_url": null,
-            "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
-            "scan_result": "reported",
+            "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
+            "scan_result": "absent-from-report",
             "remediation_tag": "0.45.0-wolfi-v2",
-            "remaining": "Rescan the exact published digest in Artifactory Xray.",
+            "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
             "prior_treatment": {
               "treatment": "dependency-pin",
               "fixed_version": "2.14.2",
@@ -16114,15 +17020,35 @@
               ],
               "evidence": [
                 "images/headroom-mcp/Dockerfile.wolfi",
-                "images/headroom-mcp/SECURITY-20261110.md"
+                "images/headroom-mcp/SECURITY-20261123.md",
+                "images/headroom-mcp/security-regression.py"
               ],
               "scan_status": "pending",
-              "scan_tag": "0.44.0-wolfi-v1",
-              "scan_digest": null,
+              "scan_tag": "0.45.0-wolfi-v1",
+              "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
               "scan_url": null,
-              "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+              "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
               "scan_result": "reported",
-              "remediation_tag": "0.44.0-wolfi-v2"
+              "remediation_tag": "0.45.0-wolfi-v2",
+              "remaining": "Rescan the exact published digest in Artifactory Xray.",
+              "prior_treatment": {
+                "treatment": "dependency-pin",
+                "fixed_version": "2.14.2",
+                "packages": [
+                  "pydantic"
+                ],
+                "evidence": [
+                  "images/headroom-mcp/Dockerfile.wolfi",
+                  "images/headroom-mcp/SECURITY-20261110.md"
+                ],
+                "scan_status": "pending",
+                "scan_tag": "0.44.0-wolfi-v1",
+                "scan_digest": null,
+                "scan_url": null,
+                "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+                "scan_result": "reported",
+                "remediation_tag": "0.44.0-wolfi-v2"
+              }
             }
           }
         },
@@ -16163,7 +17089,7 @@
       ],
       "reported_fix_version": "2.14.0",
       "reported_installed_version": "2.13.4",
-      "last_reviewed": "2026-11-23",
+      "last_reviewed": "2026-12-10",
       "tracker_url": "https://github.com/pydantic/pydantic/security/advisories/GHSA-955g-x97g-8mcp",
       "official_fixed_version": "2.14.0",
       "patch_sha256": null,
@@ -16188,17 +17114,15 @@
           ],
           "evidence": [
             "images/headroom-mcp/Dockerfile.wolfi",
-            "images/headroom-mcp/SECURITY-20261123.md",
-            "images/headroom-mcp/security-regression.py"
+            "images/headroom-mcp/SECURITY-20261210.md"
           ],
-          "scan_status": "cleared",
-          "scan_tag": "0.45.0-wolfi-v2",
-          "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
-          "scan_url": null,
-          "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
-          "scan_result": "absent-from-report",
-          "remediation_tag": "0.45.0-wolfi-v2",
-          "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
+          "scan_status": "pending",
+          "scan_tag": "0.46.0-wolfi-v1",
+          "scan_digest": "sha256:22490ced9fba2879f178e54b85d6f047f2211b01169ce378afdb3cda247f1b9c",
+          "latest_report_id": "headroom-mcp-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remediation_tag": "0.46.0-wolfi-v2",
+          "remaining": "Build and rescan the exact remediation digest.",
           "prior_treatment": {
             "treatment": "dependency-pin",
             "fixed_version": "2.14.2",
@@ -16210,14 +17134,14 @@
               "images/headroom-mcp/SECURITY-20261123.md",
               "images/headroom-mcp/security-regression.py"
             ],
-            "scan_status": "pending",
-            "scan_tag": "0.45.0-wolfi-v1",
-            "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
+            "scan_status": "cleared",
+            "scan_tag": "0.45.0-wolfi-v2",
+            "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
             "scan_url": null,
-            "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
-            "scan_result": "reported",
+            "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
+            "scan_result": "absent-from-report",
             "remediation_tag": "0.45.0-wolfi-v2",
-            "remaining": "Rescan the exact published digest in Artifactory Xray.",
+            "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
             "prior_treatment": {
               "treatment": "dependency-pin",
               "fixed_version": "2.14.2",
@@ -16226,15 +17150,35 @@
               ],
               "evidence": [
                 "images/headroom-mcp/Dockerfile.wolfi",
-                "images/headroom-mcp/SECURITY-20261110.md"
+                "images/headroom-mcp/SECURITY-20261123.md",
+                "images/headroom-mcp/security-regression.py"
               ],
               "scan_status": "pending",
-              "scan_tag": "0.44.0-wolfi-v1",
-              "scan_digest": null,
+              "scan_tag": "0.45.0-wolfi-v1",
+              "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
               "scan_url": null,
-              "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+              "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
               "scan_result": "reported",
-              "remediation_tag": "0.44.0-wolfi-v2"
+              "remediation_tag": "0.45.0-wolfi-v2",
+              "remaining": "Rescan the exact published digest in Artifactory Xray.",
+              "prior_treatment": {
+                "treatment": "dependency-pin",
+                "fixed_version": "2.14.2",
+                "packages": [
+                  "pydantic"
+                ],
+                "evidence": [
+                  "images/headroom-mcp/Dockerfile.wolfi",
+                  "images/headroom-mcp/SECURITY-20261110.md"
+                ],
+                "scan_status": "pending",
+                "scan_tag": "0.44.0-wolfi-v1",
+                "scan_digest": null,
+                "scan_url": null,
+                "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+                "scan_result": "reported",
+                "remediation_tag": "0.44.0-wolfi-v2"
+              }
             }
           }
         },
@@ -16555,29 +17499,28 @@
       ],
       "reported_fix_version": null,
       "reported_installed_version": "20260611-r1",
-      "last_reviewed": "2026-11-23",
+      "last_reviewed": "2026-12-10",
       "tracker_url": "https://images.chainguard.dev/security/CGA-55f3-w584-2692",
       "official_fixed_version": "20260909-r3",
       "patch_sha256": null,
       "images": {
         "headroom-mcp-wolfi": {
-          "treatment": "package-pin",
+          "treatment": "package-floor",
           "fixed_version": "20260909-r3",
           "packages": [
-            "ca-certificates-bundle"
+            "wolfi:ca-certificates-bundle"
           ],
           "evidence": [
             "images/headroom-mcp/Dockerfile.wolfi",
-            "images/headroom-mcp/SECURITY-20261123.md"
+            "images/headroom-mcp/SECURITY-20261210.md"
           ],
-          "scan_status": "cleared",
-          "scan_tag": "0.45.0-wolfi-v2",
-          "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
-          "scan_url": null,
-          "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
-          "scan_result": "absent-from-report",
-          "remediation_tag": "0.45.0-wolfi-v2",
-          "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
+          "scan_status": "pending",
+          "scan_tag": "0.46.0-wolfi-v1",
+          "scan_digest": "sha256:22490ced9fba2879f178e54b85d6f047f2211b01169ce378afdb3cda247f1b9c",
+          "latest_report_id": "headroom-mcp-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remediation_tag": "0.46.0-wolfi-v2",
+          "remaining": "Build and rescan the exact remediation digest.",
           "prior_treatment": {
             "treatment": "package-pin",
             "fixed_version": "20260909-r3",
@@ -16588,14 +17531,14 @@
               "images/headroom-mcp/Dockerfile.wolfi",
               "images/headroom-mcp/SECURITY-20261123.md"
             ],
-            "scan_status": "pending",
-            "scan_tag": "0.45.0-wolfi-v1",
-            "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
+            "scan_status": "cleared",
+            "scan_tag": "0.45.0-wolfi-v2",
+            "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
             "scan_url": null,
-            "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
-            "scan_result": "reported",
+            "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
+            "scan_result": "absent-from-report",
             "remediation_tag": "0.45.0-wolfi-v2",
-            "remaining": "Rescan the exact published digest in Artifactory Xray.",
+            "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
             "prior_treatment": {
               "treatment": "package-pin",
               "fixed_version": "20260909-r3",
@@ -16604,15 +17547,34 @@
               ],
               "evidence": [
                 "images/headroom-mcp/Dockerfile.wolfi",
-                "images/headroom-mcp/SECURITY-20261110.md"
+                "images/headroom-mcp/SECURITY-20261123.md"
               ],
               "scan_status": "pending",
-              "scan_tag": "0.44.0-wolfi-v1",
-              "scan_digest": null,
+              "scan_tag": "0.45.0-wolfi-v1",
+              "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
               "scan_url": null,
-              "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+              "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
               "scan_result": "reported",
-              "remediation_tag": "0.44.0-wolfi-v2"
+              "remediation_tag": "0.45.0-wolfi-v2",
+              "remaining": "Rescan the exact published digest in Artifactory Xray.",
+              "prior_treatment": {
+                "treatment": "package-pin",
+                "fixed_version": "20260909-r3",
+                "packages": [
+                  "ca-certificates-bundle"
+                ],
+                "evidence": [
+                  "images/headroom-mcp/Dockerfile.wolfi",
+                  "images/headroom-mcp/SECURITY-20261110.md"
+                ],
+                "scan_status": "pending",
+                "scan_tag": "0.44.0-wolfi-v1",
+                "scan_digest": null,
+                "scan_url": null,
+                "latest_report_id": "headroom-mcp-wolfi-xray-20261110",
+                "scan_result": "reported",
+                "remediation_tag": "0.44.0-wolfi-v2"
+              }
             }
           }
         },
@@ -17568,32 +18530,28 @@
       ],
       "reported_fix_version": null,
       "reported_installed_version": "4.14.2",
-      "last_reviewed": "2026-11-23",
+      "last_reviewed": "2026-12-10",
       "tracker_url": "https://github.com/agronholm/anyio/commit/71f5af9dbdc5b4e44a3b665270ff036197187b6a",
       "official_fixed_version": null,
       "patch_sha256": "bc9b81020782d9580813a13deba651e098af8e39b5089631f9f9e657b03df8b5",
       "images": {
         "headroom-mcp-wolfi": {
           "treatment": "source-patch",
-          "fixed_version": "4.16.0 with upstream commit 71f5af9dbdc5b4e44a3b665270ff036197187b6a",
+          "fixed_version": "4.16.0+rcamarda1",
           "packages": [
             "anyio"
           ],
           "evidence": [
             "images/headroom-mcp/Dockerfile.wolfi",
-            "images/headroom-mcp/SECURITY-20261123.md",
-            "images/headroom-mcp/security-regression.py",
-            "images/headroom-mcp/patches/anyio/0001-execute-pathlike-without-shell.patch",
-            "images/headroom-mcp/build-patched-python-wheels.sh"
+            "images/headroom-mcp/SECURITY-20261210.md"
           ],
-          "scan_status": "still-reported",
-          "scan_tag": "0.45.0-wolfi-v2",
-          "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
-          "scan_url": null,
-          "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
-          "scan_result": "still-reported",
-          "remediation_tag": "0.45.0-wolfi-v3",
-          "remaining": "The v2 digest already carries the source fix. Build a source-patched wheel for v3 and rescan its exact digest. Metadata matches may persist.",
+          "scan_status": "pending",
+          "scan_tag": "0.46.0-wolfi-v1",
+          "scan_digest": "sha256:22490ced9fba2879f178e54b85d6f047f2211b01169ce378afdb3cda247f1b9c",
+          "latest_report_id": "headroom-mcp-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remediation_tag": "0.46.0-wolfi-v2",
+          "remaining": "Build and rescan the exact remediation digest.",
           "prior_treatment": {
             "treatment": "source-patch",
             "fixed_version": "4.16.0 with upstream commit 71f5af9dbdc5b4e44a3b665270ff036197187b6a",
@@ -17604,19 +18562,41 @@
               "images/headroom-mcp/Dockerfile.wolfi",
               "images/headroom-mcp/SECURITY-20261123.md",
               "images/headroom-mcp/security-regression.py",
-              "images/headroom-mcp/patches/anyio/0001-execute-pathlike-without-shell.patch"
+              "images/headroom-mcp/patches/anyio/0001-execute-pathlike-without-shell.patch",
+              "images/headroom-mcp/build-patched-python-wheels.sh"
             ],
-            "scan_status": "pending",
-            "scan_tag": "0.45.0-wolfi-v1",
-            "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
+            "scan_status": "still-reported",
+            "scan_tag": "0.45.0-wolfi-v2",
+            "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
             "scan_url": null,
-            "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
-            "scan_result": "reported",
-            "remediation_tag": "0.45.0-wolfi-v2",
-            "remaining": "Rescan the exact published digest in Artifactory Xray. Replace the backport when a stable AnyIO release contains the commit. A version-based scan may continue to flag the source-patched package."
-          },
-          "scanned_installed_version": "4.16.0",
-          "replacement_build": "4.16.0+rcamarda1"
+            "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
+            "scan_result": "still-reported",
+            "remediation_tag": "0.45.0-wolfi-v3",
+            "remaining": "The v2 digest already carries the source fix. Build a source-patched wheel for v3 and rescan its exact digest. Metadata matches may persist.",
+            "prior_treatment": {
+              "treatment": "source-patch",
+              "fixed_version": "4.16.0 with upstream commit 71f5af9dbdc5b4e44a3b665270ff036197187b6a",
+              "packages": [
+                "anyio"
+              ],
+              "evidence": [
+                "images/headroom-mcp/Dockerfile.wolfi",
+                "images/headroom-mcp/SECURITY-20261123.md",
+                "images/headroom-mcp/security-regression.py",
+                "images/headroom-mcp/patches/anyio/0001-execute-pathlike-without-shell.patch"
+              ],
+              "scan_status": "pending",
+              "scan_tag": "0.45.0-wolfi-v1",
+              "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
+              "scan_url": null,
+              "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
+              "scan_result": "reported",
+              "remediation_tag": "0.45.0-wolfi-v2",
+              "remaining": "Rescan the exact published digest in Artifactory Xray. Replace the backport when a stable AnyIO release contains the commit. A version-based scan may continue to flag the source-patched package."
+            },
+            "scanned_installed_version": "4.16.0",
+            "replacement_build": "4.16.0+rcamarda1"
+          }
         }
       },
       "remaining": "Rescan the exact published digest in Artifactory Xray. Replace the backport when a stable AnyIO release contains the commit. A version-based scan may continue to flag the source-patched package."
@@ -17635,7 +18615,7 @@
       ],
       "reported_fix_version": "0.163.2",
       "reported_installed_version": "0.136.3",
-      "last_reviewed": "2026-11-23",
+      "last_reviewed": "2026-12-10",
       "tracker_url": "https://pypi.org/project/fastapi/0.163.2/",
       "official_fixed_version": "0.163.2",
       "patch_sha256": null,
@@ -17648,17 +18628,15 @@
           ],
           "evidence": [
             "images/headroom-mcp/Dockerfile.wolfi",
-            "images/headroom-mcp/SECURITY-20261123.md",
-            "images/headroom-mcp/security-regression.py"
+            "images/headroom-mcp/SECURITY-20261210.md"
           ],
-          "scan_status": "cleared",
-          "scan_tag": "0.45.0-wolfi-v2",
-          "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
-          "scan_url": null,
-          "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
-          "scan_result": "absent-from-report",
-          "remediation_tag": "0.45.0-wolfi-v2",
-          "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
+          "scan_status": "pending",
+          "scan_tag": "0.46.0-wolfi-v1",
+          "scan_digest": "sha256:22490ced9fba2879f178e54b85d6f047f2211b01169ce378afdb3cda247f1b9c",
+          "latest_report_id": "headroom-mcp-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remediation_tag": "0.46.0-wolfi-v2",
+          "remaining": "Build and rescan the exact remediation digest.",
           "prior_treatment": {
             "treatment": "dependency-pin",
             "fixed_version": "0.163.2",
@@ -17670,14 +18648,34 @@
               "images/headroom-mcp/SECURITY-20261123.md",
               "images/headroom-mcp/security-regression.py"
             ],
-            "scan_status": "pending",
-            "scan_tag": "0.45.0-wolfi-v1",
-            "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
+            "scan_status": "cleared",
+            "scan_tag": "0.45.0-wolfi-v2",
+            "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
             "scan_url": null,
-            "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
-            "scan_result": "reported",
+            "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
+            "scan_result": "absent-from-report",
             "remediation_tag": "0.45.0-wolfi-v2",
-            "remaining": "Rescan the exact published digest in Artifactory Xray."
+            "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
+            "prior_treatment": {
+              "treatment": "dependency-pin",
+              "fixed_version": "0.163.2",
+              "packages": [
+                "fastapi"
+              ],
+              "evidence": [
+                "images/headroom-mcp/Dockerfile.wolfi",
+                "images/headroom-mcp/SECURITY-20261123.md",
+                "images/headroom-mcp/security-regression.py"
+              ],
+              "scan_status": "pending",
+              "scan_tag": "0.45.0-wolfi-v1",
+              "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
+              "scan_url": null,
+              "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
+              "scan_result": "reported",
+              "remediation_tag": "0.45.0-wolfi-v2",
+              "remaining": "Rescan the exact published digest in Artifactory Xray."
+            }
           }
         }
       },
@@ -17755,38 +18753,37 @@
         "ld-linux-2.44",
         "glibc-2.44-locale-posix"
       ],
-      "reported_score": 7.0,
+      "reported_score": 7,
       "reported_cwe": [
         "CWE-22"
       ],
       "reported_fix_version": "2.44-r16",
       "reported_installed_version": "2.44-r6",
-      "last_reviewed": "2026-11-23",
+      "last_reviewed": "2026-12-10",
       "tracker_url": "https://packages.wolfi.dev/os/security.json",
       "official_fixed_version": "2.44-r16",
       "patch_sha256": null,
       "images": {
         "headroom-mcp-wolfi": {
-          "treatment": "package-pin",
-          "fixed_version": "2.44-r16",
+          "treatment": "package-floor",
+          "fixed_version": "2.44-r25",
           "packages": [
-            "libcrypt1-2.44",
-            "glibc-2.44",
-            "ld-linux-2.44",
-            "glibc-2.44-locale-posix"
+            "wolfi:ld-linux-2.44",
+            "wolfi:glibc-2.44",
+            "wolfi:glibc-2.44-locale-posix",
+            "wolfi:libcrypt1-2.44"
           ],
           "evidence": [
             "images/headroom-mcp/Dockerfile.wolfi",
-            "images/headroom-mcp/SECURITY-20261123.md"
+            "images/headroom-mcp/SECURITY-20261210.md"
           ],
-          "scan_status": "cleared",
-          "scan_tag": "0.45.0-wolfi-v2",
-          "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
-          "scan_url": null,
-          "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
-          "scan_result": "absent-from-report",
-          "remediation_tag": "0.45.0-wolfi-v2",
-          "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
+          "scan_status": "pending",
+          "scan_tag": "0.46.0-wolfi-v1",
+          "scan_digest": "sha256:22490ced9fba2879f178e54b85d6f047f2211b01169ce378afdb3cda247f1b9c",
+          "latest_report_id": "headroom-mcp-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remediation_tag": "0.46.0-wolfi-v2",
+          "remaining": "Build and rescan the exact remediation digest.",
           "prior_treatment": {
             "treatment": "package-pin",
             "fixed_version": "2.44-r16",
@@ -17800,14 +18797,36 @@
               "images/headroom-mcp/Dockerfile.wolfi",
               "images/headroom-mcp/SECURITY-20261123.md"
             ],
-            "scan_status": "pending",
-            "scan_tag": "0.45.0-wolfi-v1",
-            "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
+            "scan_status": "cleared",
+            "scan_tag": "0.45.0-wolfi-v2",
+            "scan_digest": "sha256:0f0c872962c636bc0a7790c548a93266d4176cc15f7ae55efebf38a9dde58eef",
             "scan_url": null,
-            "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
-            "scan_result": "reported",
+            "latest_report_id": "headroom-mcp-wolfi-xray-20261123-v2",
+            "scan_result": "absent-from-report",
             "remediation_tag": "0.45.0-wolfi-v2",
-            "remaining": "Rescan the exact published digest in Artifactory Xray."
+            "remaining": "Absent from the supplied Xray report for this exact v2 digest. Later digests require separate evidence.",
+            "prior_treatment": {
+              "treatment": "package-pin",
+              "fixed_version": "2.44-r16",
+              "packages": [
+                "libcrypt1-2.44",
+                "glibc-2.44",
+                "ld-linux-2.44",
+                "glibc-2.44-locale-posix"
+              ],
+              "evidence": [
+                "images/headroom-mcp/Dockerfile.wolfi",
+                "images/headroom-mcp/SECURITY-20261123.md"
+              ],
+              "scan_status": "pending",
+              "scan_tag": "0.45.0-wolfi-v1",
+              "scan_digest": "sha256:ef441ce91e0036ed5c298e97bc848cd94c1c07ebc6b4b7c66dca70b43b7f298e",
+              "scan_url": null,
+              "latest_report_id": "headroom-mcp-wolfi-xray-20261123",
+              "scan_result": "reported",
+              "remediation_tag": "0.45.0-wolfi-v2",
+              "remaining": "Rescan the exact published digest in Artifactory Xray."
+            }
           }
         }
       },
@@ -18554,6 +19573,96 @@
         }
       },
       "remaining": "Verify the published image by exact digest in Xray."
+    },
+    {
+      "cve": "CVE-2026-115819",
+      "source_package": "glibc",
+      "suite": "Wolfi",
+      "reported_packages": [
+        "wolfi:libcrypt1-2.44",
+        "wolfi:glibc-2.44-locale-posix",
+        "wolfi:glibc-2.44",
+        "wolfi:ld-linux-2.44"
+      ],
+      "reported_score": 4.8,
+      "reported_cwe": [
+        "CWE-193"
+      ],
+      "reported_fix_version": "2.44-r25",
+      "reported_installed_version": "",
+      "last_reviewed": "2026-12-10",
+      "tracker_url": "https://packages.wolfi.dev/os/security.json",
+      "official_fixed_version": "2.44-r25",
+      "patch_sha256": null,
+      "images": {
+        "headroom-mcp-wolfi": {
+          "treatment": "package-floor",
+          "fixed_version": "2.44-r25",
+          "packages": [
+            "wolfi:libcrypt1-2.44",
+            "wolfi:glibc-2.44-locale-posix",
+            "wolfi:glibc-2.44",
+            "wolfi:ld-linux-2.44"
+          ],
+          "evidence": [
+            "images/headroom-mcp/Dockerfile.wolfi",
+            "images/headroom-mcp/SECURITY-20261210.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": "0.46.0-wolfi-v1",
+          "scan_digest": "sha256:22490ced9fba2879f178e54b85d6f047f2211b01169ce378afdb3cda247f1b9c",
+          "latest_report_id": "headroom-mcp-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remediation_tag": "0.46.0-wolfi-v2",
+          "remaining": "Build and rescan the exact remediation digest."
+        }
+      },
+      "remaining": "Review sibling runtime package inventories and obtain an exact-digest Xray rescan."
+    },
+    {
+      "cve": "CVE-2026-100290",
+      "source_package": "glibc",
+      "suite": "Wolfi",
+      "reported_packages": [
+        "wolfi:glibc-2.44-locale-posix",
+        "wolfi:glibc-2.44",
+        "wolfi:ld-linux-2.44",
+        "wolfi:libcrypt1-2.44"
+      ],
+      "reported_score": 3.7,
+      "reported_cwe": [
+        "CWE-415"
+      ],
+      "reported_fix_version": "2.44-r25",
+      "reported_installed_version": "",
+      "last_reviewed": "2026-12-10",
+      "tracker_url": "https://packages.wolfi.dev/os/security.json",
+      "official_fixed_version": "2.44-r25",
+      "patch_sha256": null,
+      "images": {
+        "headroom-mcp-wolfi": {
+          "treatment": "package-floor",
+          "fixed_version": "2.44-r25",
+          "packages": [
+            "wolfi:glibc-2.44-locale-posix",
+            "wolfi:glibc-2.44",
+            "wolfi:ld-linux-2.44",
+            "wolfi:libcrypt1-2.44"
+          ],
+          "evidence": [
+            "images/headroom-mcp/Dockerfile.wolfi",
+            "images/headroom-mcp/SECURITY-20261210.md"
+          ],
+          "scan_status": "pending",
+          "scan_tag": "0.46.0-wolfi-v1",
+          "scan_digest": "sha256:22490ced9fba2879f178e54b85d6f047f2211b01169ce378afdb3cda247f1b9c",
+          "latest_report_id": "headroom-mcp-wolfi-xray-20261210",
+          "scan_result": "reported",
+          "remediation_tag": "0.46.0-wolfi-v2",
+          "remaining": "Build and rescan the exact remediation digest."
+        }
+      },
+      "remaining": "Review sibling runtime package inventories and obtain an exact-digest Xray rescan."
     }
   ]
 }
