@@ -504,6 +504,8 @@ Do not introduce a separate iii-engine image/container unless explicitly request
 
 `III_VERSION` must match the iii version required by AgentMemory's compatible SDK/dependency relationship, not simply the newest available iii release.
 
+Every image workflow run also produces the worklab devcontainer client tarball (`build-agentmemory-devcontainer.yml`), which takes its npm overrides from `Dockerfile.wolfi`. See `docs/images/agentmemory-devcontainer.md`.
+
 Persistent application state belongs outside the disposable container filesystem.
 
 ## GitHub Actions rules

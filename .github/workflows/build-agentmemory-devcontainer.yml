@@ -1,0 +1,52 @@
+name: Build AgentMemory devcontainer tarball
+
+# Worklab devcontainer client tarball (@agentmemory/mcp) for the same
+# AgentMemory version as the agentmemory-mcp image. Runs after every image
+# workflow run so each image build has a matching tarball, without editing the
+# image workflow (that edit would itself publish a new image revision on merge).
+# Builds files only; publishes no image.
+on:
+  workflow_run:
+    workflows: ["Build and publish AgentMemory MCP image"]
+    types: [completed]
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - tools/build-agentmemory-devcontainer-tarball.sh
+      - .github/workflows/build-agentmemory-devcontainer.yml
+
+permissions:
+  contents: read
+
+jobs:
+  tarball:
+    name: Build devcontainer tarball
+    # After an image run: only successful runs from this repository's branches.
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The commit the image was built from; default ref for other events.
+          ref: ${{ github.event.workflow_run.head_sha || '' }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Build, verify overrides and smoke-test client
+        run: bash tools/build-agentmemory-devcontainer-tarball.sh dist/agentmemory-devcontainer
+      - name: Artifact name
+        id: meta
+        run: |
+          version=$(sed -n 's/^upstream_version:[[:space:]]*//p' images/agentmemory-server/image.yaml | tr -d '"')
+          echo "name=agentmemory-devcontainer-${version}-$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.meta.outputs.name }}
+          path: dist/agentmemory-devcontainer/
+          if-no-files-found: error
+          retention-days: 90
