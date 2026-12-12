@@ -7,14 +7,14 @@
 # until its scan is reviewed.
 
 ARG WOLFI_IMAGE=cgr.dev/chainguard/wolfi-base@sha256:65e1acb87a2bf356b92c5f70f3980f03b4bb51dfd483c834e01557525f15c1d9
-ARG BIFROST_VERSION=2.9.0
-ARG BIFROST_COMMIT=0b3f2a6bef7a6fe52f31fd7a7bde524d96a9492e
+ARG BIFROST_VERSION=2.9.1
+ARG BIFROST_COMMIT=b87ffc62b8d40d4f3128189f620f639fb0f5d824
 
-# Bifrost v2.9.0 requires Go 1.27.4. Verify the compiler in the final binary;
+# Bifrost v2.9.1 requires Go 1.27.4. Verify the compiler in the final binary;
 # Xray reads that stamped compiler version as part of the image supply chain.
 ARG GO_VERSION=1.27.4
 
-# Upstream v2.9.0 already includes the Go 1.27.4 security release and the
+# Upstream v2.9.1 already includes the Go 1.27.4 security release and the
 # fixes for x/net, brotli, compress, and OpenTelemetry. Keep exact build
 # assertions for those upstream versions and retain downstream pins only where
 # this release still resolves below verified Xray fixes:
@@ -24,12 +24,12 @@ ARG GO_VERSION=1.27.4
 #                           fixed in v4.1.7, with follow-up fixes in v4.1.9
 # Upstream now supplies pion/dtls/v3 v3.1.16, above the previous fix floor.
 # Drop a downstream pin once upstream's own go.mod requires that version or newer.
-ARG GO_CRYPTO_VERSION=v0.58.1-0.20261009181718-2f1f834330b2
-ARG GO_NET_VERSION=v0.62.0
-ARG GO_BROTLI_VERSION=v1.2.8
-ARG GO_COMPRESS_VERSION=v1.20.3
+ARG GO_CRYPTO_VERSION=v0.59.0
+ARG GO_NET_VERSION=v0.63.0
+ARG GO_BROTLI_VERSION=v1.3.0
+ARG GO_COMPRESS_VERSION=v1.20.4
 ARG GO_OTEL_SDK_VERSION=v1.47.0
-# Upstream v2.9.0 still pins mcp-go v1.5.0 and replaces it with its own
+# Upstream v2.9.1 still pins mcp-go v1.5.0 and replaces it with its own
 # commit, which includes the bounded request-body fix (mark3labs/mcp-go#1119).
 # Keep the regression check below against that exact upstream replacement.
 ARG GO_MCP_GO_VERSION=v1.5.0

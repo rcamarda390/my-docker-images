@@ -6,6 +6,22 @@ Current release metadata: [image.wolfi.yaml](../../images/bifrost-mcp/image.wolf
 
 The notes below describe earlier dependency and base-image maintenance. Inspect the current Dockerfile and manifest before applying them to a newer release.
 
+## Upgrade to 2.9.1
+
+The Wolfi image pins upstream `transports/v2.9.1`. It uses the updated
+upstream Go dependencies and retains the pgx and go-jose security pins and
+the MCP request-body regression check.
+
+The upgrade adds a reversible `description` column to `config_mcp_clients`.
+MCP clients can use it to describe their servers in the Code Mode catalogue.
+The release fixes forwarding of allowed MCP extra headers and preserves
+`required_headers` when omitted from a config update. If Worklab uses a
+Bedrock VPC endpoint with private DNS, verify the existing
+`network_config.allow_private_network` setting. The release adds a warning
+for blocked private endpoints.
+
+Upstream: [Bifrost HTTP v2.9.1 release](https://github.com/maximhq/bifrost/releases/tag/transports%2Fv2.9.1).
+
 ## Upgrade to 2.9.0
 
 The Wolfi image pins upstream `transports/v2.9.0` and retains the Go dependency fixes and MCP request-body regression check from 2.8.0.
